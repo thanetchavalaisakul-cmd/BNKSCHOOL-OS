@@ -1,4 +1,7 @@
 -- Payment windows use Bangkok calendar dates; historic invoice amounts and receipts remain unchanged.
+ALTER TABLE public.electricity_action_audit DROP CONSTRAINT electricity_action_audit_action_check, DROP CONSTRAINT electricity_action_audit_entity_type_check;
+ALTER TABLE public.electricity_action_audit ADD CONSTRAINT electricity_action_audit_action_check CHECK (action IN ('delete_meter','delete_bill','void_bill','payment_evidence_removed','change_due_date')), ADD CONSTRAINT electricity_action_audit_entity_type_check CHECK (entity_type IN ('meter','bill','payment_evidence','period'));
+
 CREATE OR REPLACE FUNCTION private.electricity_payment_window_is_open(p_month date,p_due date,p_status text,p_today date)
 RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO '' AS $$
  SELECT coalesce(p_status='open' AND p_today BETWEEN p_month AND p_due,false);
@@ -57,7 +60,9 @@ BEGIN
    IF EXISTS(SELECT 1 FROM public.electricity_periods newer WHERE newer.billing_month>target.billing_month AND private.electricity_payment_window_is_open(newer.billing_month,newer.due_date,newer.status,v_today)) THEN RAISE EXCEPTION 'กรุณาใช้รอบชำระล่าสุด'; END IF;
  END IF;
  IF NOT EXISTS(SELECT 1 FROM public.electricity_settings s WHERE s.id=1 AND length(btrim(s.bank_name))>0 AND length(btrim(s.bank_account_no))>0 AND length(btrim(s.bank_account_name))>0) THEN RAISE EXCEPTION 'School bank account must be configured before payment submission'; END IF;
+ IF p_slip_path IS NULL OR p_slip_path !~ ('^'||(SELECT auth.uid())::text||'/slip/'||v.id::text||'/'||target.id::text||'/[0-9a-f-]{36}\\.(jpg|png|webp)$') THEN RAISE EXCEPTION 'หลักฐานไม่ตรงกับบิลและรอบชำระ'; END IF;
  PERFORM private.electricity_check_uploaded(p_slip_path);
+ IF EXISTS(SELECT 1 FROM public.electricity_readings r WHERE r.payment_slip_path=p_slip_path AND r.id<>v.id) THEN RAISE EXCEPTION 'หลักฐานถูกใช้กับบิลอื่นแล้ว'; END IF;
  IF NOT private.electricity_payment_window_is_open(target.billing_month,target.due_date,target.status,(clock_timestamp() AT TIME ZONE 'Asia/Bangkok')::date) THEN RAISE EXCEPTION 'หมดเขตชำระแล้ว'; END IF;
  UPDATE public.electricity_readings SET payment_slip_path=p_slip_path,status='payment_submitted',review_note='',updated_at=now() WHERE id=p_reading_id;
  v_note:=CASE WHEN p_payment_period_id IS NULL THEN '' ELSE 'Carry-forward payment window: '||target.billing_month::text END;
@@ -78,3 +83,24 @@ BEGIN
 END;$$;
 REVOKE ALL ON FUNCTION public.electricity_open_period(date,numeric,date),public.electricity_set_due_date(uuid,date,text),public.electricity_submit_payment(uuid,text),public.electricity_submit_carried_payment(uuid,uuid,text) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.electricity_open_period(date,numeric,date),public.electricity_set_due_date(uuid,date,text),public.electricity_submit_payment(uuid,text),public.electricity_submit_carried_payment(uuid,uuid,text) TO authenticated;
+
+-- Enforce the same payment window when uploading a slip, not only when linking it to an invoice.
+CREATE OR REPLACE FUNCTION private.electricity_can_upload_payment_slip(p_path text)
+RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO '' AS $$
+DECLARE v public.electricity_readings%ROWTYPE; original public.electricity_periods%ROWTYPE; target public.electricity_periods%ROWTYPE; v_today date:=(statement_timestamp() AT TIME ZONE 'Asia/Bangkok')::date;
+BEGIN
+ IF NOT (SELECT private.is_active_user()) OR p_path IS NULL OR p_path !~ ('^'||(SELECT auth.uid())::text||'/slip/[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9a-f-]{36}\\.(jpg|png|webp)$') THEN RETURN false; END IF;
+ BEGIN
+ SELECT * INTO v FROM public.electricity_readings WHERE id=split_part(p_path,'/',3)::uuid;
+ IF NOT FOUND OR v.status NOT IN ('awaiting_payment','payment_rejected') OR NOT ((SELECT private.electricity_is_manager()) OR v.payer_user_id IS NOT DISTINCT FROM (SELECT auth.uid())) THEN RETURN false; END IF;
+ SELECT * INTO original FROM public.electricity_periods WHERE id=v.period_id;
+ SELECT * INTO target FROM public.electricity_periods WHERE id=split_part(p_path,'/',4)::uuid;
+ IF NOT FOUND OR NOT private.electricity_payment_window_is_open(target.billing_month,target.due_date,target.status,v_today) THEN RETURN false; END IF;
+ IF target.id=original.id THEN RETURN true; END IF;
+ RETURN coalesce(original.due_date<v_today AND target.billing_month>original.billing_month AND NOT EXISTS(SELECT 1 FROM public.electricity_periods newer WHERE newer.billing_month>target.billing_month AND private.electricity_payment_window_is_open(newer.billing_month,newer.due_date,newer.status,v_today)),false);
+ EXCEPTION WHEN invalid_text_representation THEN RETURN false;
+ END;
+END;$$;
+REVOKE ALL ON FUNCTION private.electricity_can_upload_payment_slip(text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION private.electricity_can_upload_payment_slip(text) TO authenticated;
+CREATE POLICY electricity_slip_payment_window ON storage.objects AS RESTRICTIVE FOR INSERT TO authenticated WITH CHECK (bucket_id <> 'electricity-evidence' OR split_part(name,'/',2)<>'slip' OR (SELECT private.electricity_can_upload_payment_slip(name)));
