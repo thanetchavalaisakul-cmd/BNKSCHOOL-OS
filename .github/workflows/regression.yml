@@ -37,3 +37,8 @@ jobs:
         run: |
           node --check modules/academic-certificate-registry.js
           node --test tests/academic-certificate-registry-20261105.test.mjs
+
+      - name: Electricity payment deadline and carry-forward checks
+        run: |
+          node --check modules/electricity-arrears.js
+          node --test tests/electricity-*.test.mjs
