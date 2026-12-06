@@ -12,7 +12,7 @@ CREATE OR REPLACE FUNCTION public.electricity_open_period(p_billing_month date,p
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $$
 DECLARE v_id uuid; v_today date := (clock_timestamp() AT TIME ZONE 'Asia/Bangkok')::date;
 BEGIN
- IF NOT (SELECT private.electricity_is_manager()) THEN RAISE EXCEPTION 'Not authorized'; END IF;
+ IF (SELECT auth.uid()) IS NULL OR NOT coalesce((SELECT private.electricity_is_manager()),false) THEN RAISE EXCEPTION 'Not authorized'; END IF;
  IF p_billing_month IS NULL OR extract(day FROM p_billing_month)<>1 OR p_rate IS NULL OR p_rate<=0 OR p_rate>1000 THEN RAISE EXCEPTION 'Invalid billing period or rate'; END IF;
  IF p_due_date IS NULL OR p_due_date<greatest(p_billing_month,v_today) THEN RAISE EXCEPTION 'กรุณากำหนดวันชำระที่ไม่ย้อนหลังและไม่ก่อนรอบเดือน'; END IF;
  IF EXISTS(SELECT 1 FROM public.electricity_periods WHERE billing_month=p_billing_month) THEN RAISE EXCEPTION 'Billing period already exists; historic rate cannot be overwritten'; END IF;
@@ -25,7 +25,7 @@ CREATE OR REPLACE FUNCTION public.electricity_set_due_date(p_period_id uuid,p_du
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $$
 DECLARE v public.electricity_periods%ROWTYPE; v_today date := (clock_timestamp() AT TIME ZONE 'Asia/Bangkok')::date;
 BEGIN
- IF NOT (SELECT private.electricity_is_manager()) THEN RAISE EXCEPTION 'Not authorized'; END IF;
+ IF (SELECT auth.uid()) IS NULL OR NOT coalesce((SELECT private.electricity_is_manager()),false) THEN RAISE EXCEPTION 'Not authorized'; END IF;
  IF length(btrim(coalesce(p_reason,'')))<3 THEN RAISE EXCEPTION 'กรุณาระบุเหตุผลอย่างน้อย 3 ตัวอักษร'; END IF;
  SELECT * INTO v FROM public.electricity_periods WHERE id=p_period_id FOR UPDATE;
  IF NOT FOUND OR v.status<>'open' THEN RAISE EXCEPTION 'รอบค่าไฟไม่เปิดใช้งาน'; END IF;
@@ -41,10 +41,10 @@ CREATE OR REPLACE FUNCTION private.electricity_submit_payment_window(p_reading_i
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $$
 DECLARE v public.electricity_readings%ROWTYPE; original public.electricity_periods%ROWTYPE; target public.electricity_periods%ROWTYPE; v_today date; v_note text;
 BEGIN
- IF NOT (SELECT private.is_active_user()) THEN RAISE EXCEPTION 'Not authorized'; END IF;
+ IF (SELECT auth.uid()) IS NULL OR NOT coalesce((SELECT private.is_active_user()),false) THEN RAISE EXCEPTION 'Not authorized'; END IF;
  SELECT * INTO v FROM public.electricity_readings WHERE id=p_reading_id FOR UPDATE;
  IF NOT FOUND OR v.status NOT IN ('awaiting_payment','payment_rejected') THEN RAISE EXCEPTION 'Payment submission not allowed at this stage'; END IF;
- IF NOT ((SELECT private.electricity_is_manager()) OR v.payer_user_id=(SELECT auth.uid())) THEN RAISE EXCEPTION 'Not your payment'; END IF;
+ IF NOT (coalesce((SELECT private.electricity_is_manager()),false) OR v.payer_user_id IS NOT DISTINCT FROM (SELECT auth.uid())) THEN RAISE EXCEPTION 'Not your payment'; END IF;
  SELECT * INTO original FROM public.electricity_periods WHERE id=v.period_id FOR SHARE;
  IF p_payment_period_id IS NULL THEN target:=original;
  ELSE
@@ -89,10 +89,10 @@ CREATE OR REPLACE FUNCTION private.electricity_can_upload_payment_slip(p_path te
 RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO '' AS $$
 DECLARE v public.electricity_readings%ROWTYPE; original public.electricity_periods%ROWTYPE; target public.electricity_periods%ROWTYPE; v_today date:=(statement_timestamp() AT TIME ZONE 'Asia/Bangkok')::date;
 BEGIN
- IF NOT (SELECT private.is_active_user()) OR p_path IS NULL OR p_path !~ ('^'||(SELECT auth.uid())::text||'/slip/[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9a-f-]{36}\\.(jpg|png|webp)$') THEN RETURN false; END IF;
+ IF (SELECT auth.uid()) IS NULL OR NOT coalesce((SELECT private.is_active_user()),false) OR p_path IS NULL OR p_path !~ ('^'||(SELECT auth.uid())::text||'/slip/[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9a-f-]{36}\\.(jpg|png|webp)$') THEN RETURN false; END IF;
  BEGIN
  SELECT * INTO v FROM public.electricity_readings WHERE id=split_part(p_path,'/',3)::uuid;
- IF NOT FOUND OR v.status NOT IN ('awaiting_payment','payment_rejected') OR NOT ((SELECT private.electricity_is_manager()) OR v.payer_user_id IS NOT DISTINCT FROM (SELECT auth.uid())) THEN RETURN false; END IF;
+ IF NOT FOUND OR v.status NOT IN ('awaiting_payment','payment_rejected') OR NOT (coalesce((SELECT private.electricity_is_manager()),false) OR v.payer_user_id IS NOT DISTINCT FROM (SELECT auth.uid())) THEN RETURN false; END IF;
  SELECT * INTO original FROM public.electricity_periods WHERE id=v.period_id;
  SELECT * INTO target FROM public.electricity_periods WHERE id=split_part(p_path,'/',4)::uuid;
  IF NOT FOUND OR NOT private.electricity_payment_window_is_open(target.billing_month,target.due_date,target.status,v_today) THEN RETURN false; END IF;
