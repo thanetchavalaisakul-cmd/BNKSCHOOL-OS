@@ -53,7 +53,22 @@ export function renderElectricityCarryoverHtml({period,balance,isManager,formatM
       <div class="el-stat"><span>ยอดค้างชำระรวม</span><strong>${formatMoney(totalOutstanding)}</strong><small>บาท · เฉพาะรายการที่ยังไม่ยืนยันรับเงิน</small></div>
     </section>
     <p class="helper">${currentNote}${waitingForConfirmation?` · อยู่ระหว่างตรวจสลิป ${formatMoney(waitingForConfirmation)} บาท (ไม่ต้องโอนซ้ำ)`:''}</p>
-    <div class="el-section-head"><div><h3>รายการค้างชำระก่อนหน้า</h3><p>${previousRows.some(r=>r.status==='awaiting_payment'||r.status==='payment_rejected')?'หากยังไม่ชำระเดือนก่อน สามารถแนบสลิปของบิลเดือนนั้นได้โดยตรง':previousRows.length?'รายการที่ส่งสลิปแล้วอยู่ระหว่างตรวจรับเงิน ไม่จำเป็นต้องชำระซ้ำ':'ไม่มีรายการค้างชำระก่อนหน้า'}</p></div></div>
+    <div class="el-section-head"><div><h3>รายการค้างชำระก่อนหน้า</h3><p>${previousRows.some(r=>r.status==='awaiting_payment'||r.status==='payment_rejected')?'ยอดที่หมดเขตจะชำระได้ผ่านรอบใหม่ที่เปิดรับชำระเท่านั้น':previousRows.length?'รายการที่ส่งสลิปแล้วอยู่ระหว่างตรวจรับเงิน ไม่จำเป็นต้องชำระซ้ำ':'ไม่มีรายการค้างชำระก่อนหน้า'}</p></div></div>
     ${previousDetails}
   </section>`;
+}
+
+/** Bangkok calendar day, inclusive deadline. */
+export function electricityBangkokDate(now=new Date()) {
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
+}
+export function electricityPaymentWindow(periods,reading,today=electricityBangkokDate()) {
+  const original=(periods||[]).find(p=>p.id===reading?.period_id);
+  if(!original||!['awaiting_payment','payment_rejected'].includes(reading?.status))return null;
+  const open=p=>p.status==='open'&&!!p.due_date&&p.billing_month<=today&&today<=p.due_date;
+  if(open(original))return {period:original,carried:false};
+  if(!original.due_date||original.due_date>=today)return null;
+  const target=(periods||[]).filter(p=>p.billing_month>original.billing_month&&open(p)).sort((a,b)=>b.billing_month.localeCompare(a.billing_month))[0];
+  return target?{period:target,carried:true}:null;
 }
