@@ -14,6 +14,34 @@
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   let initialized = false;
   let route = "dashboard";
+  let routeDepth = 0;
+  const academicRegistrationView = "module:academic_registration";
+
+  function isAcademicRegistrationFragment() {
+    return /^#academic-(?:transfer|certificate)-(?:list|detail-[a-z0-9_-]+)$/i.test(window.location.hash);
+  }
+
+  function isAcademicRegistrationRendered() {
+    return route === academicRegistrationView && !!app.querySelector(".academic-registration-shell");
+  }
+
+  // Native fragment navigation can create a history entry without the app route marker.
+  // Stamp only registration-local fragments; never activate another view or reload the data.
+  function preserveAcademicRegistrationFragment() {
+    if (!isAcademicRegistrationRendered() || !isAcademicRegistrationFragment()) return false;
+    const current = history.state && typeof history.state === "object" ? history.state : {};
+    if (current[historyMarker] && current[historyMarker] !== academicRegistrationView) return false;
+    if (current[historyMarker] === academicRegistrationView) {
+      routeDepth = Number(current.bnkUxDepth) || 0;
+      return true;
+    }
+    try {
+      history.replaceState({ ...current, [historyMarker]: academicRegistrationView, bnkUxDepth: routeDepth + 1 }, "");
+      routeDepth += 1;
+    } catch {}
+    safeWrite(ROUTE_KEY, academicRegistrationView);
+    return true;
+  }
   let suppressClick = false;
   let awaitingRender = null;
   let pendingFrame = false;
@@ -36,11 +64,20 @@
 
   function recordHistory(view, replace = false) {
     const existing = history.state && typeof history.state === "object" ? history.state : {};
-    const depth = replace ? (Number(existing.bnkUxDepth) || 0) : (Number(existing.bnkUxDepth) || 0) + 1;
+    const baseDepth = Number(existing.bnkUxDepth ?? routeDepth) || 0;
+    const depth = replace ? baseDepth : baseDepth + 1;
     try {
       const next = { ...existing, [historyMarker]: view, bnkUxDepth: depth };
-      if (replace) history.replaceState(next, "");
-      else history.pushState(next, "");
+      // A registration detail fragment belongs only to its own page, not to the next module.
+      const clearFragment = view !== route && isAcademicRegistrationFragment();
+      if (replace) {
+        if (clearFragment) history.replaceState(next, "", window.location.pathname + window.location.search);
+        else history.replaceState(next, "");
+      } else {
+        if (clearFragment) history.pushState(next, "", window.location.pathname + window.location.search);
+        else history.pushState(next, "");
+      }
+      routeDepth = depth;
     } catch {
       // Navigation still works if a privacy setting blocks History API state.
     }
@@ -177,6 +214,7 @@
       if (initialized && app.querySelector(".auth-card")) {
         initialized = false;
         route = "dashboard";
+        routeDepth = 0;
         safeDelete(ROUTE_KEY);
         safeDelete(WELCOME_KEY);
         hasShownWelcome = false;
@@ -235,6 +273,7 @@
         history.replaceState({ ...(history.state || {}), [historyMarker]: "dashboard", bnkUxDepth: 0 }, "");
       } catch {}
       route = "dashboard";
+      routeDepth = 0;
       awaitingRender = null;
       initialized = false;
       hasShownWelcome = false;
@@ -256,7 +295,18 @@
   }, true);
 
   window.addEventListener("popstate", event => {
-    const view = event.state?.[historyMarker] || "dashboard";
+    const markedView = event.state?.[historyMarker];
+    // Details/list links use CSS :target and native fragments, not global view routes.
+    // Preserve the selected registration subsystem and its loaded requests on fragment back/forward.
+    if (isAcademicRegistrationRendered() && (!markedView || markedView === academicRegistrationView)) {
+      if (preserveAcademicRegistrationFragment()) return;
+      if (markedView === academicRegistrationView) {
+        routeDepth = Number(event.state?.bnkUxDepth) || 0;
+        return;
+      }
+    }
+    const view = markedView || "dashboard";
+    routeDepth = Number(event.state?.bnkUxDepth) || 0;
     if (!leaveAllowed()) {
       recordHistory(route);
       return;
@@ -266,6 +316,8 @@
     }
     schedule();
   });
+
+  window.addEventListener("hashchange", () => { preserveAcademicRegistrationFragment(); });
 
   const observer = new MutationObserver(records => {
     if (records.some(record => Array.from(record.addedNodes).concat(Array.from(record.removedNodes))
