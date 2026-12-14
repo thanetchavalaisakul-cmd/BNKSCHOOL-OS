@@ -8977,32 +8977,31 @@ function buildStudentImportPreview(rows,baseErrors=[],academicYear=null,semester
 }
 function parseStudentWorksheet(ws){
   const data=XLSX.utils.sheet_to_json(ws,{header:1,defval:"",raw:true}),headers=(data[0]||[]).map(x=>String(x).trim()),legacy=headers[0]==="เลขประจำตัวนักเรียน"&&headers[3]==="เลขประจำตัวนักเรียน",map={};headers.forEach((h,i)=>{if(map[h]===undefined)map[h]=i});const ix=(name,fallback)=>map[name]!==undefined?map[name]:fallback,out=[],errors=[];
+  // Resolve descriptive columns by their actual header, never by position.
+  // Missing/ambiguous columns block import because the RPC overwrites existing values.
+  const normalizeHeader=v=>String(v??"").normalize("NFC").replace(/[\s\u200B-\u200D\uFEFF]+/gu,"").trim();
+  const fields=[["weight_kg",["น้ำหนัก","น้ำหนัก (กก.)","น้ำหนัก(กก.)"]],["height_cm",["ส่วนสูง","ส่วนสูง (ซม.)","ส่วนสูง(ซม.)"]],["blood_group",["กลุ่มเลือด","หมู่เลือด"]],["religion",["ศาสนา"]],["ethnicity",["เชื้อชาติ"]],["nationality",["สัญชาติ"]],["house_no",["บ้านเลขที่"]],["village_no",["หมู่","หมู่ที่"]],["road_soi",["ถนน/ซอย","ถนน / ซอย","ถนน/ตรอก/ซอย"]],["subdistrict",["ตำบล","ตำบล/แขวง"]],["district",["อำเภอ","อำเภอ/เขต"]],["province",["จังหวัด"]],["guardian_prefix",["คำนำหน้าชื่อผู้ปกครอง","คำนำหน้าผู้ปกครอง"]],["guardian_first_name",["ชื่อผู้ปกครอง","ชื่อจริงผู้ปกครอง"]],["guardian_last_name",["นามสกุลผู้ปกครอง","ชื่อสกุลผู้ปกครอง"]],["guardian_occupation",["อาชีพของผู้ปกครอง","อาชีพผู้ปกครอง"]],["guardian_relationship",["ความเกี่ยวข้องของผู้ปกครองกับนักเรียน","ความสัมพันธ์กับนักเรียน","ความสัมพันธ์ของผู้ปกครอง","ความเกี่ยวข้อง"]],["father_prefix",["คำนำหน้าชื่อบิดา","คำนำหน้าบิดา"]],["father_first_name",["ชื่อบิดา","ชื่อจริงบิดา"]],["father_last_name",["นามสกุลบิดา","ชื่อสกุลบิดา"]],["father_occupation",["อาชีพของบิดา","อาชีพบิดา"]],["mother_prefix",["คำนำหน้าชื่อมารดา","คำนำหน้ามารดา"]],["mother_first_name",["ชื่อมารดา","ชื่อจริงมารดา"]],["mother_last_name",["นามสกุลมารดา","ชื่อสกุลมารดา"]],["mother_occupation",["อาชีพของมารดา","อาชีพมารดา"]],["disadvantaged_status",["ความด้อยโอกาส","ประเภทความด้อยโอกาส"]],["pending_disposal_status",["ยังไม่สามารถจำหน่ายได้ (3.1.8)","ยังไม่สามารถจำหน่ายได้"]]];
+  const columns={};
+  for(const [key,aliases] of fields){
+    const accepted=new Set(aliases.map(normalizeHeader));
+    const matches=headers.map((h,i)=>accepted.has(normalizeHeader(h))?i:-1).filter(i=>i>=0);
+    if(matches.length!==1)errors.push(`หัวตาราง "${aliases[0]}" ${matches.length?"ซ้ำ/กำกวม":"ไม่พบ"} — กรุณาใช้แบบฟอร์ม Excel ล่าสุด ไม่ยืนยันนำเข้าโดยเดาตำแหน่งคอลัมน์`);
+    else columns[key]=matches[0];
+  }
+  if(errors.length)return {rows:[],errors};
+  const parentTitles=new Set(["นาย","นาง","นางสาว","เด็กชาย","เด็กหญิง","ด.ช.","ด.ญ."]);
+  const roles=new Set(["บิดา","มารดา","ผู้ปกครอง","ยาย","ป้า","น้า","ลุง","ย่า","ตา","อา","ปู่","พี่","ญาติ"]);
+  const occupations=new Set(["เกษตรกรรม","เกษตรกร","รับจ้าง","รับจ้างทั่วไป","ค้าขาย","ค้าขายทั่วไป","ไม่ได้ประกอบอาชีพ","อื่น ๆ","นักธุรกิจ-ค้าขาย","พนักงานรัฐวิสาหกิจ","อาชีพอิสระ"]);
   for(let ri=1;ri<data.length;ri++){
     const r=data[ri];if(!r||r.every(v=>String(v??"").trim()===""))continue;
     const citizen=String(r[legacy?0:ix("เลขประจำตัวประชาชน/เลข G",0)]??"").trim(),level=String(r[legacy?1:ix("ระดับชั้น",1)]??"").trim(),room=String(r[legacy?2:ix("ห้อง",2)]??"").trim(),studentCode=String(r[legacy?3:ix("เลขประจำตัวนักเรียน",4)]??"").trim(),prefix=String(r[legacy?4:ix("คำนำหน้าชื่อ",5)]??"").trim(),first=String(r[legacy?5:ix("ชื่อ",6)]??"").trim(),last=String(r[legacy?6:ix("นามสกุล",7)]??"").trim(),birth=parseStudentExcelDate(r[legacy?7:ix("วันเกิด",8)]),gender=["เด็กชาย","นาย"].includes(prefix)?"ชาย":["เด็กหญิง","นางสาว"].includes(prefix)?"หญิง":null;
     if(!citizen||!level||!room||!studentCode||!first||!last||!birth)errors.push(`แถว ${ri+1}: ข้อมูลบังคับไม่ครบ`);
     if(!gender)errors.push(`แถว ${ri+1}: ไม่สามารถระบุเพศจากคำนำหน้า "${prefix||'-'}"`);
-    const o={citizen_id:citizen,level_name:level,room_name:room,student_number:0,student_code:studentCode,prefix,first_name:first,last_name:last,birth_date:birth,gender,_source_row:ri+1};const at=i=>r[i];Object.assign(o,{weight_kg:Number(at(9))||null,height_cm:Number(at(10))||null,blood_group:cleanExcelCell(at(11)),religion:cleanExcelCell(at(12)),ethnicity:cleanExcelCell(at(13)),nationality:cleanExcelCell(at(14)),house_no:cleanExcelCell(at(15)),village_no:cleanExcelCell(at(16)),road_soi:cleanExcelCell(at(17)),subdistrict:cleanExcelCell(at(18)),district:cleanExcelCell(at(19)),province:cleanExcelCell(at(20)),guardian_prefix:cleanExcelCell(at(21)),guardian_first_name:cleanExcelCell(at(22)),guardian_last_name:cleanExcelCell(at(23)),guardian_occupation:cleanExcelCell(at(24)),guardian_relationship:cleanExcelCell(at(25)),father_prefix:cleanExcelCell(at(26)),father_first_name:cleanExcelCell(at(27)),father_last_name:cleanExcelCell(at(28)),father_occupation:cleanExcelCell(at(29)),mother_prefix:cleanExcelCell(at(30)),mother_first_name:cleanExcelCell(at(31)),mother_last_name:cleanExcelCell(at(32)),mother_occupation:cleanExcelCell(at(33)),disadvantaged_status:cleanExcelCell(at(34)),pending_disposal_status:cleanExcelCell(at(35))});
-    const parentTitle=new Set(["นาย","นาง","นางสาว","เด็กหญิง"]);
-    if(o.disadvantaged_status==null&&o.mother_occupation==="เด็กยากจน"
-       &&parentTitle.has(o.guardian_relationship)&&parentTitle.has(o.father_occupation)){
-      const old={...o};
-      Object.assign(o,{
-        guardian_prefix:null,
-        guardian_first_name:old.guardian_prefix,
-        guardian_last_name:old.guardian_first_name,
-        guardian_occupation:old.guardian_last_name,
-        guardian_relationship:old.guardian_occupation,
-        father_prefix:old.guardian_relationship,
-        father_first_name:old.father_prefix,
-        father_last_name:old.father_first_name,
-        father_occupation:old.father_last_name,
-        mother_prefix:old.father_occupation,
-        mother_first_name:old.mother_prefix,
-        mother_last_name:old.mother_first_name,
-        mother_occupation:old.mother_last_name,
-        disadvantaged_status:old.mother_occupation
-      });
+    const o={citizen_id:citizen,level_name:level,room_name:room,student_number:0,student_code:studentCode,prefix,first_name:first,last_name:last,birth_date:birth,gender,_source_row:ri+1};
+    for(const [key] of fields)o[key]=key==="weight_kg"||key==="height_cm"?Number(r[columns[key]])||null:cleanExcelCell(r[columns[key]]);
+    for(const who of ["guardian","father","mother"]){
+      if(parentTitles.has(o[who+"_first_name"])||roles.has(o[who+"_prefix"])||occupations.has(o[who+"_prefix"]))
+        errors.push(`แถว ${ri+1}: ข้อมูลคำนำหน้า/ชื่อผู้ปกครองผิดช่อง (${who}) กรุณาตรวจไฟล์ต้นฉบับ`);
     }
     out.push(o);
   }
@@ -10381,7 +10380,7 @@ async function academicCertificateDelete(requestId){
 async function academicCertificateReviewModal(...args){return (await loadAcademicDialogsFeature()).academicCertificateReviewModal(...args);}
 function academicRegistryPersonNameOnly(value){
   const name=String(value??"").replace(/\s+/g," ").trim();
-  if(!name)return "";
+  if(!name||/^(?:นาย|นาง|นางสาว|เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.)$/u.test(name))return "";
   return name.replace(/\s+(?:เกษตรกรรม|เกษตรกร|รับจ้าง(?:ทั่วไป)?|ค้าขาย(?:ทั่วไป)?|ไม่ได้ประกอบอาชีพ|นักธุรกิจ-ค้าขาย|พนักงานรัฐวิสาหกิจ|พนักงาน\/เจ้าหน้าที่ของรัฐ\/ลูกจ้างประจำ\/ลูกจ้างชั่วคราว|อื่น\s*ๆ|อาชีพอิสระ)\s*$/u,"").trim();
 }
 async function academicCertificatePdfSigners(){const {data,error}=await supabase.rpc("get_academic_certificate_signers");if(error)throw error;return Object.fromEntries((data||[]).map(x=>[x.signer_slot,x]));}
@@ -10485,7 +10484,7 @@ function academicCertificateResultHtml(r,signers,sigs){
   const b=academicRegThaiDateParts(r.birth_date),d=academicRegThaiDateParts(r.finalized_at||new Date().toISOString()),valid=Number(state.academicCertificateSettings?.certificate_valid_days||120);
   const directorTitle=signers?.director?.position_title||`ผู้อำนวยการ${schoolName()}`;
   return `<article class="academic-certificate-result-page"><div class="cert-result-inner"><img class="cert-result-garuda" src="${ACADEMIC_REG_GARUDA_DATA_URL}" data-academic-garuda alt="ตราครุฑ"><div class="cert-result-docno">${academicRegThaiDigits(r.official_document_number||"")}</div><div class="cert-result-code">ปพ. ๗</div><h1>ใบรับรองการเป็นนักเรียน</h1><h2>${escapeHtml(schoolName())}</h2>
-    <div class="cert-result-body"><div class="cert-result-body-block"><p>ข้าพเจ้าขอรับรองว่า <strong>${escapeHtml(r.student_name)}</strong> เลขประจำตัว ${academicRegPdfText(r.student_code||"")}</p><p>เลขประจำตัวประชาชน ${academicRegPdfText(r.citizen_id||"")} <span class="cert-result-birth-date">เกิดวันที่ ${b.day} เดือน ${b.month} พุทธศักราช ${b.year}</span></p><p>บิดาชื่อ ${escapeHtml(r.father_name||"")} มารดาชื่อ ${escapeHtml(r.mother_name||"")}</p><p>กำลังเรียนระดับชั้น ${academicRegFormalClassLabel(r.class_label)} ปีการศึกษา ${academicRegPdfText(r.academic_year)}</p><p class="cert-result-issue">ออกให้ ณ วันที่ ${d.day} เดือน ${d.month} พุทธศักราช ${d.year}</p></div></div>
+    <div class="cert-result-body"><div class="cert-result-body-block"><p>ข้าพเจ้าขอรับรองว่า <strong>${escapeHtml(r.student_name)}</strong> เลขประจำตัว ${academicRegPdfText(r.student_code||"")}</p><p>เลขประจำตัวประชาชน ${academicRegPdfText(r.citizen_id||"")} <span class="cert-result-birth-date">เกิดวันที่ ${b.day} เดือน ${b.month} พุทธศักราช ${b.year}</span></p><p>บิดาชื่อ ${escapeHtml(academicRegistryPersonNameOnly(r.father_name)||"—")} มารดาชื่อ ${escapeHtml(academicRegistryPersonNameOnly(r.mother_name)||"—")}</p><p>กำลังเรียนระดับชั้น ${academicRegFormalClassLabel(r.class_label)} ปีการศึกษา ${academicRegPdfText(r.academic_year)}</p><p class="cert-result-issue">ออกให้ ณ วันที่ ${d.day} เดือน ${d.month} พุทธศักราช ${d.year}</p></div></div>
     <div class="cert-result-bottom-grid"><div class="cert-result-left"><div class="cert-result-photo-space" aria-hidden="true"></div>${academicCertificateResultSignBlock("registrar","นายทะเบียน",signers,sigs,"registrar")}</div><div class="cert-result-right">${academicCertificateResultSignBlock("director",directorTitle,signers,sigs,"director")}</div></div>
     <div class="cert-result-valid">(ใบรับรองนี้มีกำหนดอายุ ${academicRegThaiDigits(valid)} วัน นับตั้งแต่วันออก)</div></div></article>`;
 }
