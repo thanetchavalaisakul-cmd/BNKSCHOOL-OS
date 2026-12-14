@@ -19,19 +19,21 @@ test("legacy parent names show only name and surname, not occupation",()=>{
   ["นาย เก่ง เกษตรธานี","นาย เก่ง เกษตรธานี"],
   ["นาง อรวรรณ ค้าขายทั่วไป","นาง อรวรรณ"],
   ["คุณ ทดสอบ อื่น ๆ","คุณ ทดสอบ"],
-  ["",""]
+  ["นาง",""],["นาย",""],["",""]
  ])assert.equal(clean(raw),expected);
 });
-test("parent data import detects displaced columns, preserving occupations separately",()=>{
- assert.match(app,/o\.mother_occupation==="เด็กยากจน"/);
- assert.match(app,/parentTitle\.has\(o\.guardian_relationship\)/);
- assert.match(app,/father_last_name:old\.father_first_name/);
- assert.match(app,/father_occupation:old\.father_last_name/);
- assert.match(app,/mother_last_name:old\.mother_first_name/);
- assert.match(app,/mother_occupation:old\.mother_last_name/);
- assert.match(app,/guardian_first_name:old\.guardian_prefix/);
- assert.match(app,/guardian_last_name:old\.guardian_first_name/);
- assert.match(app,/disadvantaged_status:old\.mother_occupation/);
+test("DMC import resolves actual headers and rejects shifted or ambiguous parent fields",()=>{
+ const start=app.indexOf("function parseStudentWorksheet(ws)"),end=app.indexOf("function studentImportPreviewHtml(p)",start);
+ const parse=new Function("XLSX","cleanExcelCell","parseStudentExcelDate",app.slice(start,end)+"return parseStudentWorksheet;")({utils:{sheet_to_json:ws=>ws}},v=>String(v??"").trim()||null,v=>v);
+ const headers=["เลขประจำตัวประชาชน/เลข G","ระดับชั้น","ห้อง","เลขที่","เลขประจำตัวนักเรียน","คำนำหน้าชื่อ","ชื่อ","นามสกุล","วันเกิด","น้ำหนัก","ส่วนสูง","กลุ่มเลือด","ศาสนา","เชื้อชาติ","สัญชาติ","บ้านเลขที่","หมู่","ถนน/ซอย","ตำบล","อำเภอ","จังหวัด","คำนำหน้าชื่อผู้ปกครอง","ชื่อผู้ปกครอง","นามสกุลผู้ปกครอง","อาชีพของผู้ปกครอง","ความเกี่ยวข้องของผู้ปกครองกับนักเรียน","คำนำหน้าชื่อบิดา","ชื่อบิดา","นามสกุลบิดา","อาชีพของบิดา","คำนำหน้าชื่อมารดา","ชื่อมารดา","นามสกุลมารดา","อาชีพของมารดา","ความด้อยโอกาส","ยังไม่สามารถจำหน่ายได้ (3.1.8)"];
+ const row=["G0001","ป.2","1",1,"001","เด็กหญิง","ทดสอบ","ตัวอย่าง","2019-01-01",20,120,"A","พุทธ","ไทย","ไทย","1","2","","ตำบลทดสอบ","อำเภอทดสอบ","เชียงใหม่","นาย","ผู้ดูแล","ตัวอย่าง","เกษตรกรรม","บิดา","นาย","สมชาย","ตัวอย่าง","เกษตรกรรม","นาง","สมหญิง","ตัวอย่าง","รับจ้าง","เด็กยากจน",""];
+ const verify=([h,r])=>{const result=parse([h,r]);assert.deepEqual(result.errors,[]);assert.equal(result.rows[0].guardian_first_name,"ผู้ดูแล");assert.equal(result.rows[0].father_first_name,"สมชาย");assert.equal(result.rows[0].father_last_name,"ตัวอย่าง");assert.equal(result.rows[0].mother_first_name,"สมหญิง");assert.equal(result.rows[0].mother_occupation,"รับจ้าง");assert.equal(result.rows[0].province,"เชียงใหม่");};
+ verify([headers,row]);
+ const h=[...headers],r=[...row];h.splice(21,0,"คอลัมน์เพิ่มเติม");r.splice(21,0,"ไม่เกี่ยวข้อง");verify([h,r]);
+ const movedH=[...headers],movedR=[...row];movedH.push(...movedH.splice(26,4));movedR.push(...movedR.splice(26,4));verify([movedH,movedR]);
+ const missing=[...headers];missing.splice(23,1);assert.ok(parse([missing,row]).errors.length);
+ const duplicate=[...headers,"ชื่อบิดา"];assert.ok(parse([duplicate,row]).errors.length);
+ const shifted=[...row];shifted[27]="นาย";assert.ok(parse([headers,shifted]).errors.length);
  assert.match(forms,/academicRegistryPersonNameOnly\(existing\?\.guardian_name/);
 });
 test("private backup preserves original registry data before 609 exact row corrections",()=>{
@@ -60,3 +62,12 @@ test("certificate request PDF has three vertically contained signature panels",(
  assert.match(html,/app\.min\.js\?v=5\.12\.9\.\d+/);
 });
 
+
+test("recovery migration restricts private backups and preserves approved document metadata",()=>{
+ const recovery=readFileSync(new URL("../supabase/migrations/20261214_parent_fields_recovery.sql",import.meta.url),"utf8");
+ assert.match(recovery,/REVOKE ALL ON private\.student_parent_fields_backup_20261214 FROM PUBLIC,anon,authenticated/);
+ assert.match(recovery,/verified_old_backup\)<>600/);
+ assert.match(recovery,/Unintended certificate change/);
+ assert.match(recovery,/CREATE TRIGGER trg_guard_displaced_parent_fields_20261214/);
+ assert.match(app,/บิดาชื่อ \$\{escapeHtml\(academicRegistryPersonNameOnly\(r\.father_name\)/);
+});
