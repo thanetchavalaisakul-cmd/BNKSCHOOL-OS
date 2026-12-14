@@ -10,7 +10,7 @@ test("Sitewide UX loads without replacing the app, Dashboard, or its original CS
   assert.match(html, /site-experience\.css\?v=20261123\.2/);
   assert.match(html, /modules\/site-experience\.js\?v=20261208\.1/);
   assert.match(html, /dashboard-motion\.css\?v=20261123\.1/);
-  assert.match(html, /app\.min\.js\?v=5\.12\.9\.819/);
+  assert.match(html, /app\.min\.js\?v=5\.12\.9\.820/);
   assert.doesNotMatch(css, /(?:^|\n)\s*(?:body|:root)\s*\{/);
 });
 
