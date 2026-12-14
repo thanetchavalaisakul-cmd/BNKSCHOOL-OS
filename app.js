@@ -2493,19 +2493,19 @@ function settingsView() {
           </div>
         </div>
         <div class="settings-rule-box">
-          <div><strong>โควตาติดตามวันลาแบบรายภาคเรียน</strong><span>ใช้กับประเภทลาที่ตั้งว่า “นับโควตา” เช่น ลาป่วยและลากิจ โดยระบบรีเซ็ตและตรวจแยกตามปีการศึกษา + ภาคเรียน</span></div>
+          <div><strong>โควตาติดตามวันลาแบบรายภาคเรียน</strong><span>ใช้เป็นเกณฑ์ติดตามเท่านั้น ไม่ปิดกั้นการยื่นหรืออนุมัติใบลาเมื่อเกินเกณฑ์ · นับเฉพาะประเภทที่กำหนด เช่น ลาป่วยและลากิจ แยกตามปีการศึกษา + ภาคเรียน</span></div>
           <div class="settings-rule-box" style="background:#fff">
             <div><strong>ภาคเรียนที่ 1</strong><span>กำหนดเพดานการลาสำหรับภาคเรียนที่ 1</span></div>
             <div class="form-row">
-              <div class="field"><label>จำนวนครั้งสูงสุด / ภาคเรียน</label><input class="input" id="setting-leave-term1-times" type="number" min="0" max="100" value="${Number(s.leave_quota_term1_times ?? s.leave_quota_times ?? 6)}"></div>
-              <div class="field"><label>จำนวนวันสูงสุด / ภาคเรียน</label><input class="input" id="setting-leave-term1-days" type="number" min="0" max="366" step="0.5" value="${Number(s.leave_quota_term1_days ?? s.leave_quota_days ?? 22)}"></div>
+              <div class="field"><label>เกณฑ์จำนวนครั้ง / ภาคเรียน</label><input class="input" id="setting-leave-term1-times" type="number" min="0" max="100" value="${Number(s.leave_quota_term1_times ?? s.leave_quota_times ?? 6)}"></div>
+              <div class="field"><label>เกณฑ์จำนวนวัน / ภาคเรียน</label><input class="input" id="setting-leave-term1-days" type="number" min="0" max="366" step="0.5" value="${Number(s.leave_quota_term1_days ?? s.leave_quota_days ?? 22)}"></div>
             </div>
           </div>
           <div class="settings-rule-box" style="background:#fff">
             <div><strong>ภาคเรียนที่ 2</strong><span>กำหนดเพดานการลาสำหรับภาคเรียนที่ 2 แยกจากภาคเรียนที่ 1</span></div>
             <div class="form-row">
-              <div class="field"><label>จำนวนครั้งสูงสุด / ภาคเรียน</label><input class="input" id="setting-leave-term2-times" type="number" min="0" max="100" value="${Number(s.leave_quota_term2_times ?? s.leave_quota_times ?? 6)}"></div>
-              <div class="field"><label>จำนวนวันสูงสุด / ภาคเรียน</label><input class="input" id="setting-leave-term2-days" type="number" min="0" max="366" step="0.5" value="${Number(s.leave_quota_term2_days ?? s.leave_quota_days ?? 22)}"></div>
+              <div class="field"><label>เกณฑ์จำนวนครั้ง / ภาคเรียน</label><input class="input" id="setting-leave-term2-times" type="number" min="0" max="100" value="${Number(s.leave_quota_term2_times ?? s.leave_quota_times ?? 6)}"></div>
+              <div class="field"><label>เกณฑ์จำนวนวัน / ภาคเรียน</label><input class="input" id="setting-leave-term2-days" type="number" min="0" max="366" step="0.5" value="${Number(s.leave_quota_term2_days ?? s.leave_quota_days ?? 22)}"></div>
             </div>
           </div>
         </div>
@@ -4771,6 +4771,8 @@ function leaveQuotaStats(
     maxDays,
     usedTimes,
     usedDays,
+    overTimes: Math.max(0, usedTimes - maxTimes),
+    overDays: Math.max(0, usedDays - maxDays),
     remainingTimes: Math.max(0, maxTimes - usedTimes),
     remainingDays: Math.max(0, maxDays - usedDays),
     timesPct: maxTimes > 0 ? Math.min(100, (usedTimes / maxTimes) * 100) : 100,
@@ -4858,13 +4860,20 @@ function leaveViewTabsHtml() {
   </div>`;
 }
 
+function leaveQuotaThresholdText(used,max,unit){
+  const over=Number(used)-Number(max);
+  return over>0?`เกินเกณฑ์ ${Number(over.toFixed(1))} ${unit}`:over===0?`ครบเกณฑ์ ${max} ${unit}`:`เหลือก่อนถึงเกณฑ์ ${Number((-over).toFixed(1))} ${unit}`;
+}
 function leaveDonut(label, used, max, pct, unit, remaining) {
+  const over=Number(used)>Number(max);
   const safePct = Math.max(0, Math.min(100, Number(pct || 0)));
-  return `<article class="leave-donut-card">
-    <div class="leave-donut" style="--leave-pct:${safePct}%">
-      <div class="leave-donut-inner"><strong>${used}</strong><span>/ ${max} ${unit}</span></div>
+  const actualPct=Number(max)>0?Math.round(Number(used)/Number(max)*100):null;
+  const ringColor=over?"#dc2626":"#16a34a";
+  return `<article class="leave-donut-card${over?" leave-quota-over":""}"${over?' style="border-color:#fca5a5"':""}>
+    <div class="leave-donut" style="--leave-pct:${safePct}%;background:conic-gradient(${ringColor} 0 var(--leave-pct),#e2e8f0 var(--leave-pct) 100%)">
+      <div class="leave-donut-inner"><strong style="color:${ringColor}">${used}</strong><span>/ ${max} ${unit}</span></div>
     </div>
-    <div class="leave-donut-copy"><strong>${escapeHtml(label)}</strong><span>คงเหลือ ${remaining} ${unit}</span><small>ใช้ไป ${safePct.toFixed(0)}%</small></div>
+    <div class="leave-donut-copy"><strong>${escapeHtml(label)}</strong><span style="color:${ringColor};font-weight:700">${leaveQuotaThresholdText(used,max,unit)}</span><small>${actualPct===null?"เกณฑ์ติดตาม 0":`ใช้ไป ${actualPct}%`}${over?" · ยังยื่นลาได้":""}</small></div>
   </article>`;
 }
 
@@ -4951,8 +4960,10 @@ function leaveOwnDashboardHtml() {
     ${leaveDonut("จำนวนวันที่ใช้", Number(quota.usedDays.toFixed(1)), quota.maxDays, quota.daysPct, "วัน", Number(quota.remainingDays.toFixed(1)))}
     <article class="leave-quota-note">
       <span class="eyebrow dark">ปีการศึกษา ${period.academicYear} · ภาคเรียนที่ ${period.semester}</span>
-      <strong>โควตาติดตามคงเหลือรายภาคเรียน</strong>
-      <p>เหลือ ${quota.remainingTimes} ครั้ง / ${Number(quota.remainingDays.toFixed(1))} วัน</p>
+      <strong>เกณฑ์ติดตามวันลารายภาคเรียน</strong>
+      <p style="color:${quota.overTimes||quota.overDays?"#dc2626":"#15803d"}">${leaveQuotaThresholdText(quota.usedTimes,quota.maxTimes,"ครั้ง")} / ${leaveQuotaThresholdText(quota.usedDays,quota.maxDays,"วัน")}</p>
+      <small>ครบหรือเกินเกณฑ์ยังยื่นคำขอลาได้ตามปกติ โดยขึ้นอยู่กับการพิจารณาอนุมัติ</small>
+      ${quota.pendingTimes&&(quota.usedTimes+quota.pendingTimes>quota.maxTimes||quota.usedDays+quota.pendingDays>quota.maxDays)?`<small style="color:#b91c1c;font-weight:700">หากอนุมัติรายการที่รอทั้งหมด จะเกินเกณฑ์ที่โรงเรียนกำหนด</small>`:""}
       <small>คำขอที่กำลังรออนุมัติ ${quota.pendingTimes} ครั้ง (${Number(quota.pendingDays.toFixed(1))} วัน) ยังไม่ถูกหักจนกว่าจะอนุมัติขั้นสุดท้าย</small>
     </article>
   </div>
@@ -5171,8 +5182,9 @@ function leaveDetailHtml(request) {
     </div>
     ${isOfficialDutyRequest(request)?`<div class="drive-permission-warning leave-policy-note"><strong>ไปราชการ (ไม่ใช่วันลา)</strong><span>ไม่หักโควตาวันลา · เมื่อส่งคำขอและมีคาบสอน ระบบจะเชื่อมรายการไปยังการจัดสอนแทนเดิม</span></div>`:""}
     <section class="leave-quota-mini">
-      <strong>สรุปโควตาปี ${Number(request.leave_year)+543}</strong>
-      <span>อนุมัติแล้ว ${quota.usedTimes}/${quota.maxTimes} ครั้ง · ${Number(quota.usedDays.toFixed(1))}/${quota.maxDays} วัน</span>
+      <strong>เกณฑ์ติดตามภาคเรียน ${quota.semester} ปีการศึกษา ${quota.academicYear}</strong>
+      <span>อนุมัติแล้ว ${quota.usedTimes}/${quota.maxTimes} ครั้ง · ${Number(quota.usedDays.toFixed(1))}/${quota.maxDays} วัน · ${leaveQuotaThresholdText(quota.usedTimes,quota.maxTimes,"ครั้ง")} / ${leaveQuotaThresholdText(quota.usedDays,quota.maxDays,"วัน")}</span>
+      ${state.leaveTypes.some(t=>t.code===request.leave_type_code&&t.counts_against_quota)&&(quota.usedTimes+(request.status==="approved"?0:1)>quota.maxTimes||quota.usedDays+(request.status==="approved"?0:Number(request.leave_days||0))>quota.maxDays)?`<span style="color:#b91c1c;font-weight:700">เกินเกณฑ์หรือจะเกินหากอนุมัติรายการนี้ · ไม่ปิดกั้นการพิจารณา</span>`:""}
     </section>
     <section class="panel" style="margin-top:14px"><div class="panel-head"><div class="panel-title-wrap"><h3>Timeline การอนุมัติ</h3></div></div>${leaveTimelineHtml(request)}</section>
   </section>`;
@@ -5243,7 +5255,7 @@ function leaveRequestModal(request = null) {
         <div class="field"><label>เบอร์ติดต่อระหว่างลา <span class="helper">(ถ้ามี)</span></label><input class="input" name="contact_phone" maxlength="40" value="${escapeHtml(r.contact_phone || state.profile.phone || "")}"></div>
       </div>
       <label class="leave-teaching-check"><input type="checkbox" name="affects_teaching_schedule" ${defaultAffects ? "checked" : ""}><span><strong>มีตารางสอน/ภารกิจการสอนที่ต้องจัดแทน</strong><small>เมื่อส่งคำขอ ระบบจะสร้างรายการสอนแทนจากตาราง Published ทันที และคุณสามารถจัดครูสอนแทนได้โดยไม่ต้องรออนุมัติใบลา</small></span></label>
-      <div class="drive-permission-warning leave-policy-note"><strong>โควตาติดตามรายภาคเรียน</strong><span>ประเภทที่ระบุว่า “นับโควตา” จะตรวจแยกตามปีการศึกษาและภาคเรียน · เทอม 1: ${leaveQuotaLimitForSemester(1).maxTimes} ครั้ง / ${leaveQuotaLimitForSemester(1).maxDays} วัน · เทอม 2: ${leaveQuotaLimitForSemester(2).maxTimes} ครั้ง / ${leaveQuotaLimitForSemester(2).maxDays} วัน โดยหักจริงเมื่ออนุมัติขั้นสุดท้าย</span></div>
+      <div class="drive-permission-warning leave-policy-note"><strong>โควตาติดตามรายภาคเรียน</strong><span>ประเภทที่ระบุว่า “นับโควตา” จะตรวจแยกตามปีการศึกษาและภาคเรียน · เทอม 1: ${leaveQuotaLimitForSemester(1).maxTimes} ครั้ง / ${leaveQuotaLimitForSemester(1).maxDays} วัน · เทอม 2: ${leaveQuotaLimitForSemester(2).maxTimes} ครั้ง / ${leaveQuotaLimitForSemester(2).maxDays} วัน · นับจริงเมื่ออนุมัติขั้นสุดท้าย หากครบหรือเกินเกณฑ์ยังยื่นลาและอนุมัติได้ตามปกติ</span></div>
     </form>
     <div class="modal-actions"><button class="btn btn-ghost modal-cancel">ยกเลิก</button><button class="btn btn-secondary" id="save-leave-draft">บันทึกฉบับร่าง</button><button class="btn btn-primary" id="save-submit-leave">บันทึกและส่งคำขอ</button></div>
   </div>`;
@@ -5672,7 +5684,7 @@ function buildLeaveA4Html(request,assets={}) {
           </tr>
         </tbody>
       </table>
-      <div class="leave-print-quota">โควตาติดตามภาคเรียนที่ ${escapeHtml(String(request.semester||"—"))} ปีการศึกษา ${escapeHtml(String(request.academic_year||"—"))}: ใช้ ${quota.usedTimes}/${quota.maxTimes} ครั้ง · ${Number(quota.usedDays.toFixed(1))}/${quota.maxDays} วัน · คงเหลือ ${quota.remainingTimes} ครั้ง / ${Number(quota.remainingDays.toFixed(1))} วัน</div>
+      <div class="leave-print-quota">โควตาติดตามภาคเรียนที่ ${escapeHtml(String(request.semester||"—"))} ปีการศึกษา ${escapeHtml(String(request.academic_year||"—"))}: ใช้ ${quota.usedTimes}/${quota.maxTimes} ครั้ง · ${Number(quota.usedDays.toFixed(1))}/${quota.maxDays} วัน · ${leaveQuotaThresholdText(quota.usedTimes,quota.maxTimes,"ครั้ง")} / ${leaveQuotaThresholdText(quota.usedDays,quota.maxDays,"วัน")} (เกณฑ์ติดตาม ไม่ใช่ข้อห้ามลา)</div>
     </section>
 
     <div class="leave-print-signatures">
