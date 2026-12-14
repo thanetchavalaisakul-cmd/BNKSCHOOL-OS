@@ -9,7 +9,11 @@ const start = app.indexOf('function academicCertificateResultHtml(');
 const end = app.indexOf('\nasync function academicCertificateBuildResultPdf(',start);
 assert.ok(start>=0&&end>start,'must locate the issued ปพ.7 HTML function');
 
+const nameStart=app.indexOf("function academicRegistryPersonNameOnly(value)"),nameEnd=app.indexOf("async function academicCertificatePdfSigners(",nameStart);
+assert.ok(nameStart>=0&&nameEnd>nameStart);
+const academicRegistryPersonNameOnly=runInNewContext("("+app.slice(nameStart,nameEnd).trim()+")");
 const createResultHtml = runInNewContext('('+app.slice(start,end).trim()+')',{
+  academicRegistryPersonNameOnly,
   state:{academicCertificateSettings:{certificate_valid_days:120}},
   academicRegThaiDateParts:value=>value==='birth'
     ? {day:'๑๒',month:'พฤศจิกายน',year:'๒๕๖๒'}
