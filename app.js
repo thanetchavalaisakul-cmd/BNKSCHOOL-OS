@@ -1095,8 +1095,13 @@ async function fetchOwnProfile() {
 }
 
 async function bootstrapAppInner() {
-  if (!state.systemSettings || !state.departments.length || !state.subjectGroups.length) await loadPublicData();
-  const { data: { session } } = await supabase.auth.getSession();
+  // Fetch the public catalog and restore the session concurrently, only once per boot.
+  const [, authResult] = await Promise.all([
+    (!state.systemSettings || !state.departments.length || !state.subjectGroups.length) ? loadPublicData() : Promise.resolve(),
+    supabase.auth.getSession(),
+  ]);
+  if (authResult.error) throw authResult.error;
+  const session = authResult.data?.session || null;
   state.session = session;
   state.user = session?.user || null;
   if (!state.user) {
@@ -1119,7 +1124,7 @@ async function bootstrapAppInner() {
   }
 
   await loadActiveUserData();
-  renderDashboard();
+  await renderDashboard();
 }
 
 // Share the same in-flight boot operation across auth + explicit UI triggers.
@@ -1478,18 +1483,16 @@ async function dashboardMetrics() {
   // Keep non-home module navigation light. Rich metrics are only needed on Dashboard.
   if (state.currentView !== "dashboard" || role === "pa_evaluator") return result;
 
-  const planRes = await supabase
-    .from("lesson_plans")
-    .select("*", { count: "exact", head: true });
-  result.plans = planRes.count || 0;
-
   try {
-    const periodRes = await supabase
-      .from("personnel_pa_periods")
-      .select("id,fiscal_year,is_active,submission_open_date,submission_close_date,report_open_date,report_close_date,assessment_open_date,assessment_close_date")
-      .order("is_active", { ascending: false })
-      .order("fiscal_year", { ascending: false })
-      .limit(1);
+    const [planRes, periodRes] = await Promise.all([
+      supabase.from("lesson_plans").select("*", { count: "exact", head: true }),
+      supabase.from("personnel_pa_periods")
+        .select("id,fiscal_year,is_active,submission_open_date,submission_close_date,report_open_date,report_close_date,assessment_open_date,assessment_close_date")
+        .order("is_active", { ascending: false })
+        .order("fiscal_year", { ascending: false })
+        .limit(1),
+    ]);
+    result.plans = planRes.count || 0;
     const period = periodRes.error ? null : (periodRes.data || [])[0] || null;
     result.paPeriod = period;
     if (period && personnelPaCanReviewUi()) {
@@ -16180,7 +16183,7 @@ function renderSystemError(title, message) {
         <div class="status-actions"><button class="btn btn-primary" id="retry">ลองใหม่</button><button class="btn btn-ghost" id="error-signout">ออกจากระบบ</button></div>
       </section>
     </main>`;
-  document.querySelector("#retry").addEventListener("click", bootstrapApp);
+  document.querySelector("#retry").addEventListener("click", () => window.location.reload());
   document.querySelector("#error-signout").addEventListener("click", async () => { await supabase.auth.signOut(); renderAuth("signin"); });
 }
 
@@ -16352,9 +16355,12 @@ supabase.auth.onAuthStateChange((event, session) => {
   if (state.user) {
     const signedInUserId = state.user.id;
     setTimeout(async () => {
-      await bootstrapApp();
-      if (state.user?.id === signedInUserId && !realtimeChannel) {
-        realtimeChannel = subscribeRealtime();
+      try {
+        await bootstrapApp();
+        if (state.user?.id === signedInUserId && state.profile?.account_status === "active" && !realtimeChannel) realtimeChannel = subscribeRealtime();
+      } catch (error) {
+        console.error("BNK sign-in startup:", error);
+        renderSystemError("เปิดระบบไม่สำเร็จ", "ตรวจสอบการเชื่อมต่อแล้วลองใหม่");
       }
     }, 0);
   } else {
@@ -16363,9 +16369,13 @@ supabase.auth.onAuthStateChange((event, session) => {
   }
 });
 
-await loadPublicData();
-await bootstrapApp();
-if (state.user) realtimeChannel = subscribeRealtime();
+try {
+  await bootstrapApp();
+  if (state.user && state.profile?.account_status === "active" && !realtimeChannel) realtimeChannel = subscribeRealtime();
+} catch (error) {
+  console.error("BNK startup:", error);
+  renderSystemError("เปิดระบบไม่สำเร็จ", "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองใหม่อีกครั้ง ข้อมูลเดิมของคุณไม่ได้ถูกลบ");
+}
 
 
 // BNK v5.1.5 — release control numbers from soft-deleted procurement cases while preserving audit history.

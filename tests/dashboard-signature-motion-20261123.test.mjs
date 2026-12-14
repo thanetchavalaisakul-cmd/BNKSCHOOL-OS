@@ -10,7 +10,7 @@ const js = readFileSync(new URL("../modules/dashboard-motion.js", import.meta.ur
 test("Dashboard motion is loaded separately without altering the main app bundle", () => {
   assert.match(html, /dashboard-motion\.css\?v=20261123\.1/);
   assert.match(html, /modules\/dashboard-motion\.js\?v=20261123\.1/);
-  assert.match(html, /app\.min\.js\?v=5\.12\.9\.819/);
+  assert.match(html, /app\.min\.js\?v=5\.12\.9\.820/);
   assert.match(js, /app\.querySelector\("\.home-dashboard-v2"\)/);
   assert.doesNotMatch(css, /(?:^|\n)\s*(?:html|body|:root)\s*\{/);
 });
