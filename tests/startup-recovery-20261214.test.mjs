@@ -30,5 +30,5 @@ test("startup avoids duplicate unconditional catalog fetch and handles rendering
  assert.match(source,/await renderDashboard\(\)/);
  assert.doesNotMatch(app,/await loadPublicData\(\);\s*await bootstrapApp\(\);\s*if \(state.user\)/);
  assert.match(app,/console\.error\("BNK startup:", error\)/);
- assert.match(html,/rel="modulepreload" href="\.\/app\.min\.js\?v=5\.12\.9\.820"/);
+ assert.match(html,/rel="modulepreload" href="\.\/app\.min\.js\?v=5\.12\.9\.821"/);
 });
