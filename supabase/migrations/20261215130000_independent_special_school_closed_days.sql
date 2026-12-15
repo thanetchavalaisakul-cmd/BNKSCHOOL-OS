@@ -555,6 +555,9 @@ begin
  if EXISTS(SELECT 1 FROM public.school_special_closed_days c WHERE c.event_date=v_date AND c.staff_closed) THEN
    raise exception 'วันนี้เป็นวันปิดปฏิบัติราชการกรณีพิเศษ';
  end if;
+ if EXISTS(SELECT 1 FROM public.school_special_open_days o WHERE o.event_date=v_date) THEN
+   v_is_open:=true;
+ end if;
  if not v_is_open then raise exception 'วันนี้ปิดระบบลงเวลา'; end if;
  if v_time<v_open then raise exception 'ยังไม่ถึงเวลาเปิดลงเวลา (% น.)',to_char(v_open,'HH24:MI'); end if;
  if v_time>v_close then raise exception 'เลยเวลาปิดรับลงเวลาแล้ว (% น.)',to_char(v_close,'HH24:MI'); end if;
