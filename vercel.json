@@ -46,5 +46,8 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "npm run build:app",
+  "installCommand": "npm ci --no-audit --no-fund",
+  "outputDirectory": "."
 }
