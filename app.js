@@ -98,7 +98,7 @@ async function loadStudentDialogsFeature(){
 
 let bnkDashboardEventsFeaturePromise=null;
 async function loadDashboardEventsFeature(){
- bnkDashboardEventsFeaturePromise??=import("./modules/dashboard-events.js?v=5.12.9.66").then(mod=>mod.createDashboardEventsFeature({preschoolCoverEndorse,TIMETABLE_DAY_LABEL,TIMETABLE_REENTRY_CACHE_MS,academicCalendarActivityModal,academicCalendarCurrent,academicCalendarDeleteItem,academicCalendarEditorModal,academicCalendarExport,academicCalendarLoadDraftModal,academicCalendarOverrideModal,academicCalendarSaveDraft,academicCalendarTogglePublish,academicCertificateFormModal,academicCertificateRoleSettingsModal,academicDocumentServiceFormModal,academicDocumentServiceSettingsModal,academicPlcPlanModal,academicRegistrationRoleSettingsModal,academicSubmissionApplyMonitoringFilter,academicSubmissionDeadlineModal,academicSubmissionOpenMonitoringTarget,academicSubmissionOpenSection,academicSupervisionManageWeekModal,academicSupervisionWeekModal,academicTransferFormModal,acknowledgePreschoolCover,applySchoolPeriodTemplateToAll,applyStudentPromotion,archiveTeachingAssignment,behaviorFeature,bindApprovalCenterEvents,bindDataCenterEvents,bindElectricityEvents,bindExamEvents,bindLearningSourceEvents,bindOfficialAttendanceEvents,bindPersonnelPaEvents,bindProcurementControlEvents,bindProcurementEvents,bindSchoolLunchEvents,bindSignatureSettingsEvents,bindStudentFollowupEvents,bnkRecordActionSignature,bnkSignatureBeforeAction,budgetControlSettingsModal,budgetRequestModal,budgetRequestEditModal,budgetRequestPdfPreview,budgetSignerActionModal,budgetSignersModal,buttonLoading,canManageTimetableClassLocal,cancelSubstituteAllDay,candidateDetailText,classroomResearchDelete,classroomResearchFormModal,classroomResearchOpenOriginal,classroomResearchPreviewPdf,classroomResearchReportById,classroomResearchReviewModal,classroomResearchSubmitModal,classroomResearchVersionHistoryModal,clearSelectedTimetable,clubActivityAttendanceModal,clubActivityDelete,clubActivityFormModal,clubActivityMembersModal,clubActivityPhotosModal,clubActivityPreviewPdf,clubActivityReportById,clubActivityReviewModal,clubActivitySignModal,clubActivitySubmitModal,confirmSubstituteAllDay,copyStudentRegistryToSemester2,currentAcademicPeriod,deleteDraftLessonPlan,deleteLeaveDraft,deleteLessonFile,deletePreschoolUnit,deleteSelectedBudgetRequest,deleteSelectedHomeVisitRecord,deleteSelectedProject,deleteSelectedProjectActivity,deleteSelectedSubstituteRecord,deleteUserAccount,downloadApprovedPdf,dropTimetableItem,educationFeeFeature,escapeHtml,generateApprovedPdfFromDetail,homeVisitCreateModal,homeVisitFilteredRecords,homeVisitPdfPreview,homeVisitPeriodSettingsModal,homeVisitRecord,homeVisitSignatureModal,householdRowsHtml,hydrateHomeVisitPhotoPreviews,isPersonnelReviewer,isPlanBudgetHead,learnerActivityDelete,learnerActivityFormModal,learnerActivityPreviewPdf,learnerActivityReportById,learnerActivityResultsModal,learnerActivityReviewModal,learnerActivitySettingsModal,learnerActivitySignModal,learnerActivitySubmitModal,learningMediaDelete,learningMediaDirectorModal,learningMediaFormModal,learningMediaPreviewPdf,learningMediaReportById,learningMediaReviewModal,learningMediaSubmitModal,leaveA4Preview,leaveRequestModal,leaveReviewModal,lessonA4PreviewModal,lessonPlanModal,lessonUsageDelete,lessonUsageDirectorModal,lessonUsageDocumentSettingsModal,lessonUsageFormModal,lessonUsagePreviewPdf,lessonUsageReportById,lessonUsageReviewModal,lessonUsageSubmitModal,loadAcademicSubmissionWorkspace,loadActiveUserData,loadPublicData,money,officialAttendanceDateValue,officialAttendanceMonthValue,openCentralApprovalNotification,openJointActivityModal,openLeaveReportPreview,openPrivateFile,openStudentSeedImport,openSubstituteDayPlanner,openTimetablePeriodModal,personnelA4Preview,personnelPaCanReviewUi,personnelPaIsRequiredUi,personnelRecordModal,postLessonDelete,postLessonExecutiveSignModal,postLessonFormModal,postLessonPreviewPdf,postLessonReportById,postLessonReviewModal,postLessonSubmitModal,postLessonSystemCode,postLessonWorkflowSettingsModal,prepareBudgetRequest,preschoolCoverPdfPreview,preschoolRosterModal,preschoolUnitModal,previewSignature,projectActivityModal,projectModal,projectPdfPreview,renderAuth,renderDashboard,renderTimetableNavigation,reviewModal,revokeStudentCard,runUserDecision,saveHomeVisitStep,saveSubstituteAllDay,saveSubstituteDayAssignments,schoolClassLabel,schoolLunchCurrentFiscalYear,selectedBudgetRequest,selectedLeaveRequest,selectedProject,setMobileSidebar,setStudentCurrentAcademicTerm,setTimetablePeriodMode,showApprovalModal,showHomeVisitLocalPhotoPreview,showModuleLoadingScreen,showNotificationModal,showSchoolDocumentSignatureModal,signatureManagerModal,state,studentAcademicYearModal,studentApplyRoleScope,studentCardApplyRoleScope,studentCardBatchPrint,studentCardCertifierSettingsModal,studentCardIssueModal,studentCardPhotoModal,studentCardPreview,studentCardVisibleEnrollments,studentClassListPdf,studentClassListXlsx,studentDetailModal,studentExitEnrollmentModal,studentExportXlsx,studentImportModal,studentImportReconciliationModal,studentRegistryPdf,studentRoomModal,studentTemplateDownload,submitSelectedLeaveRequest,submitSelectedLessonPlan,substituteActiveDay,substituteAllDayPdfPreview,substituteAssignModal,substituteBatchDates,substitutePdfPreview,supabase,syncPreschoolCovers,syncSubstituteTeaching,teachingAssignmentModal,timetableBatchPdfPreview,timetableClassModal,timetableConstraintFeature,timetableCopySubjectsModal,timetableEditSubjectModal,timetableFilteredClasses,timetablePdfPreview,timetableSchoolPeriodTemplateModal,timetableStudentExportClassIds,timetableSubjectModal,timetableTeacherCapabilityModal,timetableTeacherName,toast,toggleTimetablePublish,unassignSelectedSubstitute,uploadHomeVisitPhoto,withWorkflowSignature})).catch(error=>{bnkDashboardEventsFeaturePromise=null;throw error;});
+ bnkDashboardEventsFeaturePromise??=import("./modules/dashboard-events.js?v=5.12.9.821").then(mod=>mod.createDashboardEventsFeature({preschoolCoverEndorse,TIMETABLE_DAY_LABEL,TIMETABLE_REENTRY_CACHE_MS,academicCalendarActivityModal,academicCalendarCurrent,academicCalendarDeleteItem,academicCalendarEditorModal,academicCalendarExport,academicCalendarLoadDraftModal,academicCalendarOverrideModal,academicCalendarSaveDraft,academicCalendarTogglePublish,academicCertificateFormModal,academicCertificateRoleSettingsModal,academicDocumentServiceFormModal,academicDocumentServiceSettingsModal,academicPlcPlanModal,academicRegistrationRoleSettingsModal,academicSubmissionApplyMonitoringFilter,academicSubmissionDeadlineModal,academicSubmissionOpenMonitoringTarget,academicSubmissionOpenSection,academicSupervisionManageWeekModal,academicSupervisionWeekModal,academicTransferFormModal,acknowledgePreschoolCover,applySchoolPeriodTemplateToAll,applyStudentPromotion,archiveTeachingAssignment,behaviorFeature,bindApprovalCenterEvents,bindDataCenterEvents,bindElectricityEvents,bindExamEvents,bindLearningSourceEvents,bindOfficialAttendanceEvents,bindPersonnelPaEvents,bindProcurementControlEvents,bindProcurementEvents,bindSchoolLunchEvents,bindSignatureSettingsEvents,bindStudentFollowupEvents,bnkRecordActionSignature,bnkSignatureBeforeAction,budgetControlSettingsModal,budgetRequestModal,budgetRequestEditModal,budgetRequestPdfPreview,budgetSignerActionModal,budgetSignersModal,buttonLoading,canManageTimetableClassLocal,cancelSubstituteAllDay,candidateDetailText,classroomResearchDelete,classroomResearchFormModal,classroomResearchOpenOriginal,classroomResearchPreviewPdf,classroomResearchReportById,classroomResearchReviewModal,classroomResearchSubmitModal,classroomResearchVersionHistoryModal,clearSelectedTimetable,clubActivityAttendanceModal,clubActivityDelete,clubActivityFormModal,clubActivityMembersModal,clubActivityPhotosModal,clubActivityPreviewPdf,clubActivityReportById,clubActivityReviewModal,clubActivitySignModal,clubActivitySubmitModal,confirmSubstituteAllDay,copyStudentRegistryToSemester2,currentAcademicPeriod,deleteDraftLessonPlan,deleteLeaveDraft,deleteLessonFile,deletePreschoolUnit,deleteSelectedBudgetRequest,deleteSelectedHomeVisitRecord,deleteSelectedProject,deleteSelectedProjectActivity,deleteSelectedSubstituteRecord,deleteUserAccount,downloadApprovedPdf,dropTimetableItem,educationFeeFeature,escapeHtml,generateApprovedPdfFromDetail,homeVisitCreateModal,homeVisitFilteredRecords,homeVisitPdfPreview,homeVisitPeriodSettingsModal,homeVisitRecord,homeVisitSignatureModal,householdRowsHtml,hydrateHomeVisitPhotoPreviews,isPersonnelReviewer,isPlanBudgetHead,learnerActivityDelete,learnerActivityFormModal,learnerActivityPreviewPdf,learnerActivityReportById,learnerActivityResultsModal,learnerActivityReviewModal,learnerActivitySettingsModal,learnerActivitySignModal,learnerActivitySubmitModal,learningMediaDelete,learningMediaDirectorModal,learningMediaFormModal,learningMediaPreviewPdf,learningMediaReportById,learningMediaReviewModal,learningMediaSubmitModal,leaveA4Preview,leaveRequestModal,leaveReviewModal,lessonA4PreviewModal,lessonPlanModal,lessonUsageDelete,lessonUsageDirectorModal,lessonUsageDocumentSettingsModal,lessonUsageFormModal,lessonUsagePreviewPdf,lessonUsageReportById,lessonUsageReviewModal,lessonUsageSubmitModal,loadAcademicSubmissionWorkspace,loadActiveUserData,loadPublicData,money,officialAttendanceDateValue,officialAttendanceMonthValue,openCentralApprovalNotification,openJointActivityModal,openLeaveReportPreview,openPrivateFile,openStudentSeedImport,openSubstituteDayPlanner,openTimetablePeriodModal,personnelA4Preview,personnelPaCanReviewUi,personnelPaIsRequiredUi,personnelRecordModal,postLessonDelete,postLessonExecutiveSignModal,postLessonFormModal,postLessonPreviewPdf,postLessonReportById,postLessonReviewModal,postLessonSubmitModal,postLessonSystemCode,postLessonWorkflowSettingsModal,prepareBudgetRequest,preschoolCoverPdfPreview,preschoolRosterModal,preschoolUnitModal,previewSignature,projectActivityModal,projectModal,projectPdfPreview,renderAuth,renderDashboard,renderTimetableNavigation,reviewModal,revokeStudentCard,runUserDecision,saveHomeVisitStep,saveSubstituteAllDay,saveSubstituteDayAssignments,schoolClassLabel,schoolLunchCurrentFiscalYear,selectedBudgetRequest,selectedLeaveRequest,selectedProject,setMobileSidebar,setStudentCurrentAcademicTerm,setTimetablePeriodMode,showApprovalModal,showHomeVisitLocalPhotoPreview,showModuleLoadingScreen,showNotificationModal,showSchoolDocumentSignatureModal,signatureManagerModal,state,studentAcademicYearModal,studentApplyRoleScope,studentCardApplyRoleScope,studentCardBatchPrint,studentCardCertifierSettingsModal,studentCardIssueModal,studentCardPhotoModal,studentCardPreview,studentCardVisibleEnrollments,studentClassListPdf,studentClassListXlsx,studentDetailModal,studentExitEnrollmentModal,studentExportXlsx,studentImportModal,studentImportReconciliationModal,studentRegistryPdf,studentRoomModal,studentTemplateDownload,submitSelectedLeaveRequest,submitSelectedLessonPlan,substituteActiveDay,substituteAllDayPdfPreview,substituteAssignModal,substituteBatchDates,substitutePdfPreview,supabase,syncPreschoolCovers,syncSubstituteTeaching,teachingAssignmentModal,timetableBatchPdfPreview,timetableClassModal,timetableConstraintFeature,timetableCopySubjectsModal,timetableEditSubjectModal,timetableFilteredClasses,timetablePdfPreview,timetableSchoolPeriodTemplateModal,timetableStudentExportClassIds,timetableSubjectModal,timetableTeacherCapabilityModal,timetableTeacherName,toast,toggleTimetablePublish,unassignSelectedSubstitute,uploadHomeVisitPhoto,withWorkflowSignature})).catch(error=>{bnkDashboardEventsFeaturePromise=null;throw error;});
  return bnkDashboardEventsFeaturePromise;
 }
 
@@ -366,6 +366,9 @@ const state = {
   leaveTypes: [],
   leaveRequests: [],
   leaveSpecialSchoolDates: [],
+  schoolSpecialClosedDays: [],
+  leaveClosedDaysError: "",
+  schoolClosedDaysError: "",
   schoolSpecialOpenDays: [],
   leaveActions: [],
   leaveRoster: [],
@@ -1612,7 +1615,7 @@ function sidebarHtml() {
       <button class="nav-item ${state.currentView === "dashboard" ? "active" : ""}" data-view="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Dashboard</span></button>
       ${state.approvalControlCenter?.can_access ? `<button class="nav-item ${state.currentView === "approval_center" ? "active" : ""}" data-view="approval_center"><span class="nav-icon">✓</span><span class="nav-label">ศูนย์อนุมัติและลายเซ็น</span></button>` : ""}
       <button class="nav-item ${state.currentView === "signature_settings" ? "active" : ""}" data-view="signature_settings"><span class="nav-icon">✍</span><span class="nav-label">ลายเซ็นของฉัน</span></button>
-      ${state.profile.role === "super_admin" ? `<button class="nav-item ${state.currentView === "users" ? "active" : ""}" data-view="users"><span class="nav-icon">♙</span><span class="nav-label">จัดการผู้ใช้งาน</span></button><button class="nav-item ${state.currentView === "settings" ? "active" : ""}" data-view="settings"><span class="nav-icon">⚙</span><span class="nav-label">ตั้งค่าระบบ</span></button><button class="nav-item ${state.currentView === "data_center" ? "active" : ""}" data-view="data_center"><span class="nav-icon">▤</span><span class="nav-label">ศูนย์จัดการข้อมูลระบบ</span></button><button class="nav-item ${state.currentView === "module:academic_calendar" && state.academicCalendarSection==="special" ? "active" : ""}" data-view="module:academic_calendar" data-academic-calendar-special-open="true"><span class="nav-icon">✦</span><span class="nav-label">วันเปิดเรียนกรณีพิเศษ</span></button>` : ""}
+      ${state.profile.role === "super_admin" ? `<button class="nav-item ${state.currentView === "users" ? "active" : ""}" data-view="users"><span class="nav-icon">♙</span><span class="nav-label">จัดการผู้ใช้งาน</span></button><button class="nav-item ${state.currentView === "settings" ? "active" : ""}" data-view="settings"><span class="nav-icon">⚙</span><span class="nav-label">ตั้งค่าระบบ</span></button><button class="nav-item ${state.currentView === "data_center" ? "active" : ""}" data-view="data_center"><span class="nav-icon">▤</span><span class="nav-label">ศูนย์จัดการข้อมูลระบบ</span></button><button class="nav-item ${state.currentView === "module:academic_calendar" && ["special","special_closed"].includes(state.academicCalendarSection) ? "active" : ""}" data-view="module:academic_calendar" data-academic-calendar-special-open="true"><span class="nav-icon">✦</span><span class="nav-label">วันเปิด–ปิดเรียนกรณีพิเศษ</span></button>` : ""}
       <div class="nav-section-title">กลุ่มงาน</div>
       ${grouped || `<div class="empty" style="color:#94a3b8;border-color:#334155">ยังไม่มีระบบย่อยที่เปิดใช้งาน</div>`}
       <div class="sidebar-user">
@@ -1802,7 +1805,7 @@ function pageTitle() {
   if (state.currentView === "users") return "จัดการผู้ใช้งาน";
   if (state.currentView === "settings") return "ตั้งค่าระบบ";
   if (state.currentView === "data_center" && state.profile?.role === "super_admin") return "ศูนย์จัดการข้อมูลระบบ";
-  if (state.currentView === "module:academic_calendar" && state.academicCalendarSection==="special" && isSuperAdminUser()) return "วันเปิดเรียนกรณีพิเศษ";
+  if (state.currentView === "module:academic_calendar" && ["special","special_closed"].includes(state.academicCalendarSection) && isSuperAdminUser()) return "วันเปิด–ปิดเรียนกรณีพิเศษ";
   if (state.currentView === "approval_center") return "ศูนย์อนุมัติและลายเซ็น";
   if (state.currentView === "signature_settings") return "ลายเซ็นของฉัน";
   if (state.currentView.startsWith("module:")) {
@@ -4509,7 +4512,7 @@ function leaveDateIsWeekend(value) {
   const weekday=date.getUTCDay();
   return weekday===0||weekday===6;
 }
-function leaveWorkingDayCount(start,end,weekendWorkingDates=[]) {
+function leaveWorkingDayCount(start,end,weekendWorkingDates=[],closedDates=[]) {
   const parse=value=>{
     const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value||""));
     if(!match)return null;
@@ -4526,12 +4529,12 @@ function leaveWorkingDayCount(start,end,weekendWorkingDates=[]) {
   for(let stamp=first.getTime(),endStamp=last.getTime();stamp<=endStamp;stamp+=86400000){
     const weekday=new Date(stamp).getUTCDay();
     const dateValue=new Date(stamp).toISOString().slice(0,10);
-    if((weekday!==0&&weekday!==6)||selectedWeekendDates.has(dateValue))total++;
+    if(!closedDates.includes(dateValue)&&((weekday!==0&&weekday!==6)||selectedWeekendDates.has(dateValue)))total++;
   }
   return total;
 }
-function leaveWorkingDays(start,end,session="full_day",weekendWorkingDates=[]) {
-  const workingDays=leaveWorkingDayCount(start,end,weekendWorkingDates);
+function leaveWorkingDays(start,end,session="full_day",weekendWorkingDates=[],closedDates=[]) {
+  const workingDays=leaveWorkingDayCount(start,end,weekendWorkingDates,closedDates);
   const factor=session==="morning"||session==="afternoon"?0.5:1;
   return Math.round(workingDays*factor*10)/10;
 }
@@ -4553,7 +4556,10 @@ function leaveSpecialWeekendDates(start,end,academicYear,semester) {
     .map(row=>String(row.event_date).slice(0,10)))].sort();
 }
 
-function leaveWorkingDates(start,end,weekendWorkingDates=[]) {
+function leaveClosedDates(start,end) {
+  return [...new Set((state.schoolSpecialClosedDays||[]).filter(row=>row.staff_closed===true&&String(row.event_date)>=start&&String(row.event_date)<=end).map(row=>String(row.event_date)))].sort();
+}
+function leaveWorkingDates(start,end,weekendWorkingDates=[],closedDates=[]) {
   const parse=value=>{
     const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value||""));
     if(!match)return null;
@@ -4570,14 +4576,14 @@ function leaveWorkingDates(start,end,weekendWorkingDates=[]) {
   for(let stamp=first.getTime(),endStamp=last.getTime();stamp<=endStamp;stamp+=86400000){
     const weekday=new Date(stamp).getUTCDay();
     const dateValue=new Date(stamp).toISOString().slice(0,10);
-    if((weekday!==0&&weekday!==6)||selectedWeekendDates.has(dateValue))dates.push(dateValue);
+    if(!closedDates.includes(dateValue)&&((weekday!==0&&weekday!==6)||selectedWeekendDates.has(dateValue)))dates.push(dateValue);
   }
   return dates;
 }
-function leaveDailyWorkingDays(start,end,weekendWorkingDates=[],dailySessions={},fallbackSession="full_day") {
+function leaveDailyWorkingDays(start,end,weekendWorkingDates=[],dailySessions={},fallbackSession="full_day",closedDates=[]) {
   const validSessions=new Set(["full_day","morning","afternoon"]);
   const sessions=dailySessions&&typeof dailySessions==="object"&&!Array.isArray(dailySessions)?dailySessions:{};
-  return leaveWorkingDates(start,end,weekendWorkingDates).reduce((total,date)=>{
+  return leaveWorkingDates(start,end,weekendWorkingDates,closedDates).reduce((total,date)=>{
     const session=validSessions.has(sessions[date])?sessions[date]:fallbackSession;
     return total+(session==="morning"||session==="afternoon"?0.5:1);
   },0);
@@ -4592,7 +4598,7 @@ function leaveDailySessionEntries(request={}) {
   const sessions=request.daily_leave_sessions&&typeof request.daily_leave_sessions==="object"&&!Array.isArray(request.daily_leave_sessions)
     ? request.daily_leave_sessions : {};
   const fallback=request.leave_session||"full_day";
-  return leaveWorkingDates(request.start_date,request.end_date,request.weekend_working_dates)
+  return leaveWorkingDates(request.start_date,request.end_date,request.weekend_working_dates,request.excluded_closed_dates||[])
     .map(date=>({date,session:["full_day","morning","afternoon"].includes(sessions[date])?sessions[date]:fallback}));
 }
 function leaveDailyScheduleLabel(request={}) {
@@ -4794,7 +4800,7 @@ function leaveRequestsForView() {
 
 async function loadLeaveWorkspace() {
   const reviewer = canSeeLeaveOverview();
-  const [requestsRes, actionsRes, typesRes, rosterRes, personnelRes, substituteRes, preschoolRes, specialDaysRes] = await Promise.all([
+  const [requestsRes, actionsRes, typesRes, rosterRes, personnelRes, substituteRes, preschoolRes, specialDaysRes, closedDaysRes] = await Promise.all([
     supabase.from("leave_requests").select("*").order("created_at", { ascending: false }),
     supabase.from("leave_actions").select("*").order("created_at", { ascending: true }),
     supabase.from("leave_types").select("*").eq("is_active", true).order("sort_order"),
@@ -4812,6 +4818,7 @@ async function loadLeaveWorkspace() {
     supabase.from("substitute_lessons").select("*").order("leave_date").order("period_no"),
     supabase.from("preschool_group_covers").select("*").eq("status","active"),
     supabase.from("school_special_open_days").select("*").order("event_date"),
+    supabase.from("school_special_closed_days").select("*").order("event_date"),
   ]);
 
   if (requestsRes.error) {
@@ -4830,6 +4837,8 @@ async function loadLeaveWorkspace() {
   state.leaveSubstituteLessons = substituteRes.error ? [] : (substituteRes.data || []);
   state.leavePreschoolCovers = preschoolRes.error ? [] : (preschoolRes.data || []);
   state.leaveSpecialSchoolDates = specialDaysRes.error ? [] : (specialDaysRes.data || []);
+  state.leaveClosedDaysError = closedDaysRes.error?.message || "";
+  state.schoolSpecialClosedDays = closedDaysRes.error ? [] : (closedDaysRes.data || []);
 
   if (!state.leaveReportAcademicYear) {
     state.leaveReportAcademicYear = currentAcademicPeriod().academicYear;
@@ -5310,22 +5319,23 @@ function leaveRequestModal(request = null) {
     const end=modal.querySelector("#leave-end-date").value;
     const session=modal.querySelector("#leave-session").value||"full_day";
     const weekendDates=effectiveWeekendDates(start,end);
-    const days=leaveDailyWorkingDays(start,end,weekendDates,selectedDailySessions,session);
+    const closedDates=leaveClosedDates(start,end);
+    const days=leaveDailyWorkingDays(start,end,weekendDates,selectedDailySessions,session,closedDates);
     const hasSpecial=leaveSpecialWeekendDates(start,end,currentLeavePeriod().academicYear,currentLeavePeriod().semester).length>0;
     const official=modal.querySelector("#leave-type-code").value==="official_duty";
-    const previewLabel=official?"ระยะเวลาปฏิบัติราชการ · ไม่หักโควตาวันลา":hasSpecial
+    const previewLabel=closedDates.length?`จำนวนวันลา · หักวันปิดเรียนพิเศษ ${closedDates.length} วัน`:official?"ระยะเวลาปฏิบัติราชการ · ไม่หักโควตาวันลา":hasSpecial
       ?"จำนวนวันลา · รวมวันเปิดเรียนกรณีพิเศษที่ผู้ดูแลกำหนดแล้ว"
       :weekendDates.length
         ?"จำนวนวันลา · คำนวณรวมวันที่โรงเรียนเปิดเรียน"
         :"จำนวนวันลา · คำนวณตามช่วงเวลาของแต่ละวัน";
-    modal.querySelector("#leave-days-preview").innerHTML="<span>"+previewLabel+"</span><strong>"+(days?formatLeaveDays(days)+" วัน":"—")+"</strong>";
+    modal.querySelector("#leave-days-preview").innerHTML="<span>"+escapeHtml(previewLabel)+"</span><strong>"+formatLeaveDays(days)+" วัน</strong>";
   };
   const renderDailySchedule = () => {
     const start=modal.querySelector("#leave-start-date").value;
     const end=modal.querySelector("#leave-end-date").value;
     const period=currentLeavePeriod();
     const weekendDates=effectiveWeekendDates(start,end);
-    const dates=leaveWorkingDates(start,end,weekendDates);
+    const dates=leaveWorkingDates(start,end,weekendDates,leaveClosedDates(start,end));
     const allowed=new Set(dates);
     Object.keys(selectedDailySessions).forEach(date=>{if(!allowed.has(date))delete selectedDailySessions[date];});
     dates.forEach(date=>{
@@ -5430,15 +5440,19 @@ async function saveLeaveRequest(modal,existing,submitAfter,button) {
     const parsed=JSON.parse(String(fd.get("daily_leave_sessions")||"{}"));
     if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))dailyLeaveSessions=parsed;
   }catch{}
-  const workingDates=leaveWorkingDates(start,end,effectiveWeekendWorkingDates);
+  if(state.leaveClosedDaysError)return toast("โหลดวันปิดเรียนไม่สำเร็จ","กรุณาเปิดระบบวันลาใหม่ก่อนบันทึก","error");
+  const closedDaysNow=await supabase.from("school_special_closed_days").select("*").gte("event_date",start).lte("event_date",end);
+  if(closedDaysNow.error)return toast("ตรวจสอบวันหยุดไม่สำเร็จ",closedDaysNow.error.message,"error");
+  const closedDates=(closedDaysNow.data||[]).filter(row=>row.staff_closed===true).map(row=>row.event_date);
+  const workingDates=leaveWorkingDates(start,end,effectiveWeekendWorkingDates,closedDates);
   const validSessions=new Set(["full_day","morning","afternoon"]);
   const invalidDailyEntry=Object.entries(dailyLeaveSessions).find(([date,value])=>!workingDates.includes(date)||!validSessions.has(value));
   if(invalidDailyEntry)return toast("ช่วงเวลาการลาไม่ถูกต้อง","กรุณากำหนดช่วงเวลาของแต่ละวันใหม่อีกครั้ง","error");
   const normalizedDailyLeaveSessions=Object.fromEntries(workingDates.map(date=>[
     date,validSessions.has(dailyLeaveSessions[date])?dailyLeaveSessions[date]:session
   ]));
-  const days=leaveDailyWorkingDays(start,end,effectiveWeekendWorkingDates,normalizedDailyLeaveSessions,session);
-  if(!days)return toast("ช่วงวันที่ลาไม่ถูกต้อง","กรุณาเลือกช่วงที่มีวันทำการ หรือเลือกวันที่โรงเรียนเปิดเรียนในวันเสาร์–อาทิตย์","error");
+  const days=leaveDailyWorkingDays(start,end,effectiveWeekendWorkingDates,normalizedDailyLeaveSessions,session,closedDates);
+  if(!days)return toast("ช่วงวันที่ลาไม่ถูกต้อง","ช่วงที่เลือกไม่มีวันทำการ กรุณาเลือกวันที่ใหม่","error");
 
   const payload = {
     leave_type_code: String(fd.get("leave_type_code")),
@@ -9607,7 +9621,7 @@ function academicCalendarMonthLabel(value,full=false){const d=academicCalendarDa
 function academicCalendarThaiDate(value){const d=academicCalendarDate(value);if(!d)return "—";return `${d.getDate()} ${ACADEMIC_CALENDAR_MONTH_FULL[d.getMonth()]} ${d.getFullYear()+543}`;}
 function academicCalendarThaiWeekday(value){const d=academicCalendarDate(value);if(!d)return "—";return ["วันอาทิตย์","วันจันทร์","วันอังคาร","วันพุธ","วันพฤหัสบดี","วันศุกร์","วันเสาร์"][d.getDay()];}
 function academicCalendarCurrent(){return state.academicCalendars.find(c=>Number(c.academic_year)===Number(state.academicCalendarAcademicYear)&&Number(c.semester)===Number(state.academicCalendarSemester))||null;}
-function academicCalendarYears(){const set=new Set([currentAcademicPeriod().academicYear]);(state.academicTerms||[]).forEach(t=>set.add(Number(t.academic_year)));(state.academicCalendars||[]).forEach(c=>set.add(Number(c.academic_year)));(state.schoolSpecialOpenDays||[]).forEach(x=>set.add(Number(x.academic_year)));return [...set].filter(Boolean).sort((a,b)=>b-a);}
+function academicCalendarYears(){const set=new Set([currentAcademicPeriod().academicYear]);(state.academicTerms||[]).forEach(t=>set.add(Number(t.academic_year)));(state.academicCalendars||[]).forEach(c=>set.add(Number(c.academic_year)));(state.schoolSpecialOpenDays||[]).forEach(x=>set.add(Number(x.academic_year)));(state.schoolSpecialClosedDays||[]).forEach(x=>set.add(Number(x.academic_year)));return [...set].filter(Boolean).sort((a,b)=>b-a);}
 function academicCalendarOverridesFor(calendarId){return state.academicCalendarOverrides.filter(x=>x.calendar_id===calendarId).sort((a,b)=>String(a.event_date).localeCompare(String(b.event_date)));}
 function academicCalendarActivitiesFor(calendarId){return state.academicCalendarActivities.filter(x=>x.calendar_id===calendarId).sort((a,b)=>String(a.event_date).localeCompare(String(b.event_date)));}
 function academicCalendarDefaultMonths(year,semester){const gy=Number(year)-543;const start=semester===2?new Date(gy,10,1):new Date(gy,4,1);return Array.from({length:6},(_,i)=>{const d=new Date(start.getFullYear(),start.getMonth()+i,1);return academicCalendarIso(d);});}
@@ -9652,6 +9666,13 @@ function academicCalendarDocumentHtml(calendar,{interactive=false}={}){
 async function loadAcademicCalendarWorkspace(){
   const p=currentAcademicPeriod();if(!state.academicCalendarAcademicYear)state.academicCalendarAcademicYear=p.academicYear;if(!state.academicCalendarSemester)state.academicCalendarSemester=p.semester;
   const year=String(state.academicCalendarAcademicYear),sem=Number(state.academicCalendarSemester);
+  if(isSuperAdminUser()&&["special","special_closed"].includes(state.academicCalendarSection)){
+    const [open,closed]=await Promise.all([supabase.from("school_special_open_days").select("*").order("event_date"),supabase.from("school_special_closed_days").select("*").order("event_date")]);
+    state.schoolSpecialOpenDays=open.data||[];
+    state.schoolSpecialClosedDays=closed.data||[];
+    state.schoolClosedDaysError=closed.error?.message||open.error?.message||"";
+    return;
+  }
   const [cr,or,ar,swr,ssr,scr,ppr,psr,clr,myr,dor]=await Promise.all([
     supabase.from("academic_calendars").select("*").order("academic_year",{ascending:false}).order("semester"),
     supabase.from("academic_calendar_day_overrides").select("*").order("event_date"),
@@ -9684,6 +9705,21 @@ async function loadAcademicCalendarWorkspace(){
   }
 }
 
+function specialSchoolDayTabsHtml(active){
+  return `<div class="academic-calendar-tabs"><button class="${active==="special"?"active":""}" data-academic-calendar-section="special">วันเปิดเรียนกรณีพิเศษ</button><button class="${active==="special_closed"?"active":""}" data-academic-calendar-section="special_closed">วันปิดเรียนกรณีพิเศษ</button></div>`;
+}
+function academicCalendarSpecialClosedDaysWorkspaceHtml(){
+  if(!isSuperAdminUser())return '<section class="panel"><div class="empty">ไม่มีสิทธิ์เข้าถึงเมนูนี้</div></section>';
+  const rows=(state.schoolSpecialClosedDays||[]).filter(r=>Number(r.academic_year)===Number(state.academicCalendarAcademicYear)&&Number(r.semester)===Number(state.academicCalendarSemester));
+  return `<section class="academic-calendar-shell"><div class="academic-calendar-hero"><div><span class="eyebrow">Super Admin · Special School Days</span><h2>วันเปิด–ปิดเรียนกรณีพิเศษ</h2><p>กำหนดวันปิดเรียนโดยไม่เปลี่ยนข้อมูลปฏิทินวิชาการ</p></div></div>${specialSchoolDayTabsHtml("special_closed")}${academicCalendarPeriodToolbarHtml('<button class="btn btn-primary" id="academic-calendar-add-closed">+ เพิ่มวันปิดเรียนกรณีพิเศษ</button>')}${state.schoolClosedDaysError?`<div class="academic-calendar-warning">${escapeHtml(state.schoolClosedDaysError)}</div>`:""}<section class="panel"><div class="panel-head"><h3>รายการวันปิดเรียนกรณีพิเศษ</h3></div><div class="table-wrap"><table class="data-table"><thead><tr><th>วันที่</th><th>เหตุผล</th><th>ขอบเขต</th><th>จัดการ</th></tr></thead><tbody>${rows.length?rows.map(row=>`<tr><td>${academicCalendarThaiDate(row.event_date)}</td><td>${escapeHtml(row.title)}${row.note?`<small>${escapeHtml(row.note)}</small>`:""}</td><td>${row.staff_closed?"นักเรียนและบุคลากรหยุด":"นักเรียนหยุด / บุคลากรทำงาน"}</td><td><button class="btn btn-ghost btn-small" data-academic-calendar-edit-item="${row.id}" data-academic-calendar-item-type="closed">แก้ไข</button><button class="btn btn-danger btn-small" data-academic-calendar-delete-item="${row.id}" data-academic-calendar-item-type="closed">ลบ</button></td></tr>`).join(""):'<tr><td colspan="4">ยังไม่มีวันปิดเรียนกรณีพิเศษ</td></tr>'}</tbody></table></div></section></section>`;
+}
+function academicCalendarClosedDayModal(existing=null){
+  if(!isSuperAdminUser())return;
+  const m=document.createElement("div");m.className="modal-backdrop";
+  m.innerHTML=`<div class="modal"><div class="modal-head"><h3>${existing?"แก้ไข":"เพิ่ม"}วันปิดเรียนกรณีพิเศษ</h3><button class="modal-close">×</button></div><form class="form-grid"><div class="field"><label>วันที่</label><input class="input" name="event_date" type="date" required value="${escapeHtml(existing?.event_date||"")}"></div><div class="field"><label>ชื่อวันหยุด / เหตุผล</label><input class="input" name="title" maxlength="180" required value="${escapeHtml(existing?.title||"")}"></div><div class="field"><label>ขอบเขตการปิดเรียน</label><select class="select" name="staff_closed"><option value="true" ${existing?.staff_closed===false?"":"selected"}>หยุดทั้งนักเรียนและบุคลากร</option><option value="false" ${existing?.staff_closed===false?"selected":""}>นักเรียนหยุด แต่บุคลากรปฏิบัติราชการ</option></select></div><div class="field"><label>หมายเหตุ</label><textarea class="input textarea" name="note">${escapeHtml(existing?.note||"")}</textarea></div><div class="modal-actions"><button type="button" class="btn btn-ghost modal-cancel">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึก</button></div></form></div>`;
+  document.body.appendChild(m);m.querySelector(".modal-close").onclick=()=>m.remove();m.querySelector(".modal-cancel").onclick=()=>m.remove();
+  m.querySelector("form").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.currentTarget),btn=e.submitter;const payload={academic_year:Number(state.academicCalendarAcademicYear),semester:Number(state.academicCalendarSemester),event_date:fd.get("event_date"),title:String(fd.get("title")||"").trim(),staff_closed:fd.get("staff_closed")==="true",note:String(fd.get("note")||"").trim()||null,updated_by:state.user.id};buttonLoading(btn,true,"กำลังบันทึก...");try{const res=existing?await supabase.from("school_special_closed_days").update(payload).eq("id",existing.id):await supabase.from("school_special_closed_days").insert({...payload,created_by:state.user.id});if(res.error)throw res.error;m.remove();toast("บันทึกแล้ว","กำหนดวันปิดเรียนกรณีพิเศษเรียบร้อย","success");await renderDashboard();}catch(error){toast("บันทึกไม่สำเร็จ",error.message,"error");}finally{buttonLoading(btn,false);}};
+}
 function academicCalendarSpecialOpenDaysWorkspaceHtml(module){
   if(!isSuperAdminUser())return '<section class="panel"><div class="empty">ไม่มีสิทธิ์เข้าถึงเมนูนี้</div></section>';
   const years=academicCalendarYears();
@@ -9694,7 +9730,8 @@ function academicCalendarSpecialOpenDaysWorkspaceHtml(module){
     return `<tr><td><strong>${academicCalendarThaiDate(row.event_date)}</strong><small>${academicCalendarThaiWeekday(row.event_date)}</small></td><td>${escapeHtml(category)}</td><td>${escapeHtml(schedule)}</td><td>${row.make_up_for?academicCalendarThaiDate(row.make_up_for):"—"}</td><td><strong>${escapeHtml(row.title)}</strong>${row.note?`<small>${escapeHtml(row.note)}</small>`:""}</td><td><div class="action-row"><button class="btn btn-ghost btn-small" data-academic-calendar-edit-item="${row.id}" data-academic-calendar-item-type="special">แก้ไข</button><button class="btn btn-danger btn-small" data-academic-calendar-delete-item="${row.id}" data-academic-calendar-item-type="special">ลบ</button></div></td></tr>`;
   }).join(""):'<tr><td colspan="6"><div class="empty compact">ยังไม่มีวันเปิดเรียนกรณีพิเศษในภาคเรียนนี้</div></td></tr>';
   return `<section class="academic-calendar-shell">
-    <div class="academic-calendar-hero"><div><span class="eyebrow">สำหรับผู้ดูแลระบบ · Special School Days</span><h2>วันเปิดเรียนกรณีพิเศษ</h2><p>กำหนดวันเปิดเรียนชดเชยหรือวันเปิดเรียนพิเศษโดยผู้ดูแลโดยตรง โดยไม่ต้องสร้างหรือประกาศปฏิทินวิชาการก่อน</p></div><div class="academic-calendar-hero-status"><span>● ทำงานแยกจากปฏิทินวิชาการ</span><strong>${specials.length} วัน</strong></div></div>
+    <div class="academic-calendar-hero"><div><span class="eyebrow">สำหรับผู้ดูแลระบบ · Special School Days</span><h2>วันเปิด–ปิดเรียนกรณีพิเศษ</h2><p>กำหนดวันเปิดเรียนชดเชยหรือวันเปิดเรียนพิเศษโดยผู้ดูแลโดยตรง โดยไม่ต้องสร้างหรือประกาศปฏิทินวิชาการก่อน</p></div><div class="academic-calendar-hero-status"><span>● ทำงานแยกจากปฏิทินวิชาการ</span><strong>${specials.length} วัน</strong></div></div>
+    ${specialSchoolDayTabsHtml("special")}
     <section class="panel academic-calendar-toolbar"><div class="academic-calendar-period-fields"><div class="field"><label>ปีการศึกษา</label><select class="select" id="academic-calendar-year">${years.map(y=>`<option value="${y}" ${Number(state.academicCalendarAcademicYear)===y?"selected":""}>${y}</option>`).join("")}</select></div><div class="field"><label>ภาคเรียน</label><select class="select" id="academic-calendar-semester"><option value="1" ${Number(state.academicCalendarSemester)===1?"selected":""}>ภาคเรียนที่ 1</option><option value="2" ${Number(state.academicCalendarSemester)===2?"selected":""}>ภาคเรียนที่ 2</option></select></div></div><div class="academic-calendar-actions"><button class="btn btn-ghost" data-academic-calendar-section="hundred">ดูปฏิทิน 100 วัน (แยกกัน)</button><button class="btn btn-primary" id="academic-calendar-add-special">+ เพิ่มวันเปิดเรียนกรณีพิเศษ</button></div></section>
     <section class="panel"><div class="panel-head"><div class="panel-title-wrap"><h3>รายการวันเปิดเรียนพิเศษ</h3><p>วันชดเชยจะใช้ตารางเรียนจากวันที่ถูกชดเชย ส่วนวันเปิดเรียนกรณีพิเศษเลือกวันต้นแบบได้เอง</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>วันที่เปิดเรียน</th><th>ประเภท</th><th>ใช้ตารางเรียน</th><th>ชดเชยแทนวันที่</th><th>เหตุผล / รายละเอียด</th><th>จัดการ</th></tr></thead><tbody>${rows}</tbody></table></div></section>
     <div class="drive-permission-warning"><strong>การเชื่อมโยงระบบ</strong><span>วันเสาร์–อาทิตย์ที่กำหนดจะถูกนับเป็นวันทำงานในระบบลาโดยอัตโนมัติ และระบบสอนแทนจะดึงตารางเรียนจากวันต้นแบบที่ระบุ การแก้ไขวันซึ่งมีใบลาใช้งานอยู่จะถูกป้องกันเพื่อรักษาข้อมูลเดิม</span></div>
@@ -9703,8 +9740,9 @@ function academicCalendarSpecialOpenDaysWorkspaceHtml(module){
 
 function academicCalendarWorkspaceHtml(module){
   const canManage=academicCalendarCanManageUi(),calendar=academicCalendarCurrent(),years=academicCalendarYears();
+  if(state.academicCalendarSection==="special_closed"&&isSuperAdminUser())return academicCalendarSpecialClosedDaysWorkspaceHtml();
   if(state.academicCalendarSection==="special"&&isSuperAdminUser())return academicCalendarSpecialOpenDaysWorkspaceHtml(module);
-  if(state.academicCalendarSection==="special")state.academicCalendarSection="hundred";
+  if(["special","special_closed"].includes(state.academicCalendarSection))state.academicCalendarSection="hundred";
   if(state.academicCalendarSection==="supervision")return academicSupervisionWorkspaceHtml(module);
   if(state.academicCalendarSection==="plc")return academicPlcWorkspaceHtml(module);
   return `<section class="academic-calendar-shell">
@@ -9841,6 +9879,7 @@ function academicCalendarEditorModal(calendar=null){
   const m=document.createElement("div");m.className="modal-backdrop";m.innerHTML=`<div class="modal wide"><div class="modal-head"><div><h3>${calendar?"แก้ไข":"สร้าง"}ปฏิทิน 100 วัน</h3><p>กำหนดวันเปิดเรียนและเดือนที่ต้องการแสดง ระบบจะคำนวณวันเรียน 1–100 ให้อัตโนมัติ</p></div><button class="modal-close">×</button></div><form id="academic-calendar-editor-form" class="form-grid"><div class="form-row"><div class="field"><label>ปีการศึกษา</label><input class="input" id="academic-calendar-form-year" type="number" min="2500" max="2800" required value="${year}" ${calendar?"disabled":""}></div><div class="field"><label>ภาคเรียน</label><select class="select" id="academic-calendar-form-semester" ${calendar?"disabled":""}><option value="1" ${semester===1?"selected":""}>ภาคเรียนที่ 1</option><option value="2" ${semester===2?"selected":""}>ภาคเรียนที่ 2</option></select></div></div><div class="field"><label>วันเปิดเรียนวันแรก</label><input class="input" id="academic-calendar-start-date" type="date" required value="${escapeHtml(defaultStart)}"><span class="helper" id="academic-calendar-start-help">${defaultStart?`${academicCalendarThaiWeekday(defaultStart)} ${academicCalendarThaiDate(defaultStart)}`:"เลือกวันเปิดเรียนเพื่อเริ่มนับวันเรียนที่ 1"}</span></div><div class="field"><label>เดือนที่แสดงในปฏิทิน</label><div class="academic-calendar-month-picker"><input class="input" id="academic-calendar-month-input" type="month"><button class="btn btn-ghost" type="button" id="academic-calendar-month-add">+ เพิ่มเดือน</button></div><div id="academic-calendar-month-chips" class="academic-calendar-month-chips"></div><span class="helper">เลือกเองได้ตามช่วงเปิดภาคเรียน และสามารถข้าม/เพิ่มเดือนได้</span></div><div class="modal-actions"><button class="btn btn-ghost modal-cancel" type="button">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึกแบบร่าง</button></div></form></div>`;document.body.appendChild(m);const close=()=>m.remove(),chips=m.querySelector("#academic-calendar-month-chips");const draw=()=>{chips.innerHTML=months.sort().map(v=>`<button type="button" class="academic-calendar-month-chip" data-remove-month="${v}">${academicCalendarMonthLabel(`${v}-01`,true)} ×</button>`).join("");chips.querySelectorAll("[data-remove-month]").forEach(b=>b.onclick=()=>{months=months.filter(x=>x!==b.dataset.removeMonth);draw();});};draw();m.querySelector(".modal-close").onclick=close;m.querySelector(".modal-cancel").onclick=close;m.querySelector("#academic-calendar-start-date").onchange=e=>{m.querySelector("#academic-calendar-start-help").textContent=e.target.value?`${academicCalendarThaiWeekday(e.target.value)} ${academicCalendarThaiDate(e.target.value)}`:"";};m.querySelector("#academic-calendar-month-add").onclick=()=>{const v=m.querySelector("#academic-calendar-month-input").value;if(v&&!months.includes(v)){months.push(v);draw();}};m.querySelector("#academic-calendar-editor-form").onsubmit=async e=>{e.preventDefault();if(!months.length)return toast("เลือกเดือนก่อน","ปฏิทินต้องมีอย่างน้อย 1 เดือน","error");const btn=e.submitter;buttonLoading(btn,true,"กำลังบันทึก...");const payload={academic_year:String(calendar?.academic_year||m.querySelector("#academic-calendar-form-year").value),semester:Number(calendar?.semester||m.querySelector("#academic-calendar-form-semester").value),start_date:m.querySelector("#academic-calendar-start-date").value,display_months:months.sort().map(v=>`${v}-01`),status:"draft",published_at:null,published_by:null,updated_at:new Date().toISOString(),updated_by:state.user.id};let res;if(calendar){res=await supabase.from("academic_calendars").update(payload).eq("id",calendar.id);}else{const existing=await supabase.from("academic_calendars").select("id").eq("academic_year",payload.academic_year).eq("semester",payload.semester).maybeSingle();if(existing.error){buttonLoading(btn,false);return toast("ตรวจสอบปฏิทินเดิมไม่สำเร็จ",existing.error.message,"error");}if(existing.data?.id){res=await supabase.from("academic_calendars").update(payload).eq("id",existing.data.id);}else{res=await supabase.from("academic_calendars").insert({...payload,created_by:state.user.id});}}buttonLoading(btn,false);if(res.error)return toast("บันทึกปฏิทินไม่สำเร็จ",res.error.message,"error");state.academicCalendarAcademicYear=Number(payload.academic_year);state.academicCalendarSemester=payload.semester;close();toast("บันทึกแบบร่างแล้ว","ระบบบันทึกข้อมูลลงปฏิทินของปีการศึกษาและภาคเรียนนี้ โดยไม่สร้างรายการซ้ำ","success");await renderDashboard();};
 }
 function academicCalendarOverrideModal(kind,existing=null){
+  if(kind==="closed")return academicCalendarClosedDayModal(existing);
   const isHoliday=kind==="holiday"||(existing?.override_type==="holiday");
   const calendar=academicCalendarCurrent();
   if(isHoliday?(!calendar||!academicCalendarCanManageUi()):!isSuperAdminUser())return;
@@ -9876,6 +9915,7 @@ function academicCalendarOverrideModal(kind,existing=null){
 
 function academicCalendarActivityModal(existing=null){const calendar=academicCalendarCurrent();if(!calendar||!academicCalendarCanManageUi())return;const m=document.createElement("div");m.className="modal-backdrop";m.innerHTML=`<div class="modal"><div class="modal-head"><div><h3>${existing?"แก้ไข":"เพิ่ม"}กิจกรรม</h3><p>กิจกรรมจะแสดงใต้ปฏิทิน แต่ไม่เปลี่ยนสถานะวันเรียน/วันหยุดโดยอัตโนมัติ</p></div><button class="modal-close">×</button></div><form id="academic-calendar-activity-form" class="form-grid"><div class="field"><label>วันที่</label><input class="input" name="event_date" type="date" required value="${escapeHtml(existing?.event_date||"")}"></div><div class="field"><label>ชื่อกิจกรรม</label><input class="input" name="title" required maxlength="180" value="${escapeHtml(existing?.title||"")}"></div><div class="field"><label>หมายเหตุ</label><textarea class="input textarea" name="note">${escapeHtml(existing?.note||"")}</textarea></div><div class="modal-actions"><button class="btn btn-ghost modal-cancel" type="button">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึก</button></div></form></div>`;document.body.appendChild(m);const close=()=>m.remove();m.querySelector(".modal-close").onclick=close;m.querySelector(".modal-cancel").onclick=close;m.querySelector("#academic-calendar-activity-form").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.currentTarget),payload={calendar_id:calendar.id,event_date:fd.get("event_date"),title:String(fd.get("title")||"").trim(),note:String(fd.get("note")||"").trim()||null,updated_at:new Date().toISOString(),updated_by:state.user.id};const btn=e.submitter;buttonLoading(btn,true,"กำลังบันทึก...");let res;if(existing)res=await supabase.from("academic_calendar_activities").update(payload).eq("id",existing.id);else res=await supabase.from("academic_calendar_activities").insert({...payload,created_by:state.user.id});buttonLoading(btn,false);if(res.error)return toast("บันทึกกิจกรรมไม่สำเร็จ",res.error.message,"error");close();await renderDashboard();};}
 async function academicCalendarDeleteItem(id,type){
+  if(type==="closed"){if(!isSuperAdminUser()||!confirm("ลบวันปิดเรียนกรณีพิเศษหรือไม่?"))return;const {error}=await supabase.from("school_special_closed_days").delete().eq("id",id);if(error)return toast("ลบไม่สำเร็จ",error.message,"error");await renderDashboard();return;}
   const isSpecial=type==="special";
   if(isSpecial?!isSuperAdminUser():!academicCalendarCanManageUi())return;
   if(!confirm(isSpecial?"ลบวันเปิดเรียนกรณีพิเศษหรือไม่? หากมีใบลาที่ใช้งานอยู่ระบบจะป้องกันการลบ":"ลบรายการนี้หรือไม่? ปฏิทินจะคำนวณใหม่ทันที"))return;
